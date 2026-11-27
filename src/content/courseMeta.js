@@ -2,6 +2,7 @@ import { TRAINING_PRODUCTS } from '../data/trainingProducts'
 import { LAYER_CAKE_CHAPTERS } from '../data/layerCakeChapters'
 import { FLOWER_CUPCAKE_CHAPTERS } from '../data/flowerCupcakeChapters'
 import { WEDDING_CAKE_CHAPTERS } from '../data/weddingCakeChapters'
+import { checkoutItem, TRAINING_PRODUCTS as STRIPE_PRODUCTS } from '../../server/stripe/offers.js'
 
 const CHAPTERS = {
   'layer-cake': { items: LAYER_CAKE_CHAPTERS, unit: 'chapitres', unitOne: 'chapitre' },
@@ -33,16 +34,37 @@ export function courseMeta(productId) {
 
 export const CATALOG_COURSES = TRAINING_PRODUCTS.map((product) => courseMeta(product.id))
 
-const packPrice = 179.99
-const packCrossed = TRAINING_PRODUCTS.reduce((sum, product) => sum + product.price, 0)
-const packDiscount = Math.round((1 - packPrice / packCrossed) * 100)
+const PACK_IDS = TRAINING_PRODUCTS.map((product) => product.id)
 
-export const PACK_OFFER = {
-  title: 'Le Pack Complet',
-  ids: TRAINING_PRODUCTS.map((product) => product.id),
-  price: packPrice,
-  priceLabel: euro(packPrice),
-  crossed: packCrossed,
-  crossedLabel: euro(packCrossed),
-  discountLabel: `−${packDiscount} %`,
+const CROSSED_CENTS = Object.values(STRIPE_PRODUCTS).reduce((sum, product) => sum + product.unitAmount, 0)
+
+export function packOffer(at = Date.now()) {
+  const item = checkoutItem(PACK_IDS, at)
+  const price = item.unitAmount / 100
+  const crossed = CROSSED_CENTS / 100
+  const discount = Math.round((1 - item.unitAmount / CROSSED_CENTS) * 100)
+  return {
+    title: 'Le Pack Complet',
+    ids: item.courseIds,
+    price,
+    priceLabel: euro(price),
+    crossed,
+    crossedLabel: euro(crossed),
+    discountLabel: `−${discount} %`,
+    blackFriday: Boolean(item.offer),
+  }
+}
+
+export function selectionQuote(courseIds, at = Date.now()) {
+  const item = checkoutItem(courseIds, at)
+  if (!item) return null
+  const price = item.unitAmount / 100
+  return {
+    price,
+    priceLabel: euro(price),
+    title: item.title,
+    offer: item.offer,
+    courseIds: item.courseIds,
+    blackFriday: Boolean(item.offer),
+  }
 }

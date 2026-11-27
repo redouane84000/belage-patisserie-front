@@ -1,13 +1,15 @@
+import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import IconSprite, { Ico } from '../../components/refonte/IconSprite'
 import SiteHeader from '../../components/refonte/SiteHeader'
 import SiteFooter from '../../components/refonte/SiteFooter'
 import MobileTabBar from '../../components/refonte/MobileTabBar'
+import BlackFridayBanner from '../../components/BlackFridayHero/BlackFridayBanner'
 import { COURSE_ASSETS } from '../../content/courseAssets'
-import { CATALOG_COURSES, PACK_OFFER } from '../../content/courseMeta'
+import { CATALOG_COURSES, packOffer, selectionQuote } from '../../content/courseMeta'
 import Navbar from '../../components/Navbar/Navbar'
 import { Checkout } from './PacksSingle'
-import { useState } from 'react'
+import DuoPicker from './DuoPicker'
 
 const ROW_COPY = {
   'layer-cake': {
@@ -24,44 +26,66 @@ const ROW_COPY = {
   },
 }
 
-const CHECKOUT_ITEMS = CATALOG_COURSES.map((course) => ({
-  id: course.id,
-  title: course.title,
-  price: course.price,
-}))
+function courseItem(id) {
+  const course = CATALOG_COURSES.find((item) => item.id === id)
+  return { id: course.id, title: course.title, price: course.price }
+}
+
+function duoSelection(value) {
+  const ids = [...new Set(String(value || '').split(','))]
+    .filter((id) => CATALOG_COURSES.some((course) => course.id === id))
+  return ids.length === 2 ? ids : null
+}
 
 export default function Packs() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const [customer, setCustomer] = useState({ firstName: '', lastName: '', email: '', phone: '' })
+  const offer = packOffer()
   const buy = params.get('acheter')
   const buyingPack = buy === 'trio'
+  const buyingDuo = buy === 'duo'
   const buyingCourse = CATALOG_COURSES.find((course) => course.id === buy)
+  const duoIds = buyingDuo ? duoSelection(params.get('formations')) : null
 
-  if (buyingPack || buyingCourse) {
-    const items = buyingPack
-      ? CHECKOUT_ITEMS
-      : [{ id: buyingCourse.id, title: buyingCourse.title, price: buyingCourse.price }]
-    const total = buyingPack ? PACK_OFFER.price : buyingCourse.price
+  if (buyingDuo && !duoIds) {
+    return (
+      <div className="packs-page">
+        <Navbar />
+        <DuoPicker
+          courses={CATALOG_COURSES}
+          onBack={() => navigate('/packs')}
+          onContinue={(ids) => navigate(`/packs?acheter=duo&formations=${ids.join(',')}`)}
+        />
+      </div>
+    )
+  }
+
+  if (buyingPack || buyingCourse || duoIds) {
+    const ids = duoIds || (buyingPack ? offer.ids : [buyingCourse.id])
+    const quote = selectionQuote(ids)
+    const items = quote.courseIds.map(courseItem)
     return (
       <div className="packs-page">
         <Navbar />
         <Checkout
           items={items}
-          total={total}
+          total={quote.price}
+          offerNote={quote.blackFriday ? 'Offre Black Friday, valable jusqu’au 30 novembre à minuit.' : undefined}
           customer={customer}
           setCustomer={setCustomer}
-          onBack={() => navigate(buyingCourse ? `/formations/${buyingCourse.slug}` : '/packs')}
+          onBack={() => navigate(duoIds ? '/packs?acheter=duo' : buyingCourse ? `/formations/${buyingCourse.slug}` : '/packs')}
         />
       </div>
     )
   }
 
   return (
-    <div className="bl page-f">
+    <div className={`bl page-f${offer.blackFriday ? ' has-bf' : ''}`}>
       <IconSprite />
       <SiteHeader variant="bar" />
 
+      <BlackFridayBanner />
       <main className="f-main">
         <figure className="silk-tr only-d" aria-hidden="true">
           <img src={COURSE_ASSETS.decor.silk} alt="" width="412" height="416" />
@@ -108,7 +132,7 @@ export default function Packs() {
           </div>
 
           <section className="pack2 only-d" aria-labelledby="pack-title">
-            <h3 id="pack-title">{PACK_OFFER.title}</h3>
+            <h3 id="pack-title">{offer.title}</h3>
             <span className="rule" aria-hidden="true" />
             <figure className="tile t1 ph">
               <img src={COURSE_ASSETS.pack.tiles[0]} alt="Layer cake" width="721" height="879" loading="lazy" />
@@ -125,25 +149,25 @@ export default function Packs() {
                 <li key={course.id}><Ico name="i-check" />{course.title}</li>
               ))}
             </ul>
-            <span className="badge">{PACK_OFFER.discountLabel}</span>
-            <p className="p2price"><strong>{PACK_OFFER.priceLabel}</strong><s>{PACK_OFFER.crossedLabel}</s></p>
+            <span className="badge">{offer.discountLabel}</span>
+            <p className="p2price"><strong>{offer.priceLabel}</strong><s>{offer.crossedLabel}</s></p>
             <Link className="btn btn--champ" to="/formations/pack-complet">
               Découvrir le pack <Ico name="i-arrow" className="arr" />
             </Link>
           </section>
 
-          <Link className="mpack only-m" to="/packs?acheter=trio" aria-label={`${PACK_OFFER.title}, les 3 formations, ${PACK_OFFER.priceLabel}`}>
+          <Link className="mpack only-m" to="/packs?acheter=trio" aria-label={`${offer.title}, les 3 formations, ${offer.priceLabel}`}>
             <figure className="ph">
               <img src={COURSE_ASSETS.pack.mobile} alt="" width="296" height="308" loading="lazy" />
             </figure>
             <div className="mpack-body">
               <h3>Pack Complet</h3>
               <p className="sub">Les 3 formations</p>
-              <span className="mbadge">{PACK_OFFER.discountLabel}</span>
+              <span className="mbadge">{offer.discountLabel}</span>
               <hr />
               <p className="mprice">
-                <s>{PACK_OFFER.crossedLabel}</s>
-                <strong>{PACK_OFFER.priceLabel}</strong>
+                <s>{offer.crossedLabel}</s>
+                <strong>{offer.priceLabel}</strong>
                 <Ico name="i-chev" className="chev" />
               </p>
             </div>

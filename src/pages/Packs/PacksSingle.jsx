@@ -49,23 +49,51 @@ export default function PacksSingle() {
 }
 
 function Cart({ items, total, remove, onBack, onCheckout }) { return <section className="training-checkout"><button className="training-back" onClick={onBack}><ChevronLeft size={17} /> Continuer mes achats</button><h1>Votre panier</h1>{items.length ? <><div className="training-order">{items.map((item) => <div key={item.id}><span>{item.title}</span><strong>{euro(item.price)}</strong><button aria-label={`Retirer ${item.title}`} onClick={() => remove(item.id)}><Trash2 size={17} /></button></div>)}</div><div className="training-total"><span>Total</span><strong>{euro(total)}</strong></div><button className="training-action" onClick={onCheckout}>Passer aux coordonnées <CreditCard size={17} /></button></> : <p>Votre panier est vide. Choisissez la formation qui vous ressemble.</p>}</section> }
-export function Checkout({ items, total, customer, setCustomer, onBack }) {
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
+const AUTOCOMPLETE = { firstName: 'given-name', lastName: 'family-name', email: 'email', phone: 'tel' }
+
+export function Checkout({ items, total, customer, setCustomer, onBack, offerNote }) {
   const [touched, setTouched] = useState({})
   const fields = [['firstName', 'Prénom', 'text'], ['lastName', 'Nom', 'text'], ['email', 'E-mail', 'email'], ['phone', 'Téléphone', 'tel']]
-  const valid = (name) => name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer[name]) : name === 'phone' ? customer[name].replace(/\D/g, '').length >= 10 : customer[name].trim().length > 0
+  const catalogTotal = items.reduce((sum, item) => sum + item.price, 0)
+  const bundled = Math.abs(catalogTotal - total) > 0.009
+  const valid = (name) => name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer[name].trim()) : name === 'phone' ? customer[name].replace(/\D/g, '').length >= 9 : customer[name].trim().length > 0
   const update = (event) => setCustomer({ ...customer, [event.target.name]: event.target.value })
-  async function submit(event) {
+  function submit(event) {
+    if (fields.every(([name]) => valid(name))) return
     event.preventDefault()
     setTouched(Object.fromEntries(fields.map(([name]) => [name, true])))
-    if (fields.some(([name]) => !valid(name))) return
-    setLoading(true); setError('')
-    try {
-      const response = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...customer, courseIds: items.map(({ id }) => id) }) })
-      const body = await response.json(); if (!response.ok) throw new Error(body.error)
-      window.location.assign(body.url)
-    } catch (caught) { setError(caught.message || 'Le paiement ne peut pas être démarré.'); setLoading(false) }
   }
-  return <main className="training-store"><section className="training-checkout training-checkout--premium"><button className="training-back" onClick={onBack}><ChevronLeft size={17} /> Retour aux formations</button><ol className="training-steps"><li className="is-done">Panier</li><li className="is-current">Informations</li><li>Paiement</li></ol><div className="training-checkout-layout"><form onSubmit={submit}><p>Étape 2 sur 3</p><h1>Vos informations</h1><span>Nous les utilisons uniquement pour votre commande et vos accès.</span><div className="training-fields">{fields.map(([name, label, type]) => <label key={name} className={touched[name] ? (valid(name) ? 'is-valid' : 'is-invalid') : ''}>{label}<input required name={name} type={type} inputMode={type === 'tel' ? 'tel' : undefined} autoComplete={name === 'email' ? 'email' : name === 'phone' ? 'tel' : 'name'} value={customer[name]} onBlur={() => setTouched({ ...touched, [name]: true })} onChange={update} />{touched[name] && !valid(name) && <small>{name === 'email' ? 'Saisis une adresse e-mail valide.' : name === 'phone' ? 'Saisis un numéro valide.' : 'Ce champ est requis.'}</small>}</label>)}</div><button className="training-action" disabled={loading}><Lock size={17} /> {loading ? 'Préparation de votre paiement sécurisé…' : 'Procéder au paiement sécurisé'}</button><em><Lock size={13} /> Paiement sécurisé avec Stripe</em>{error && <p className="training-stripe-note">{error}</p>}</form><aside className="training-checkout-summary"><p>Votre commande</p>{items.map((item) => <div key={item.id}><span>{item.title}</span><strong>{euro(item.price)}</strong></div>)}<div className="training-total"><span>Total</span><strong>{euro(total)}</strong></div></aside></div></section></main>
+  return (
+    <main className="training-store">
+      <section className="training-checkout training-checkout--premium">
+        <button className="training-back" type="button" onClick={onBack}><ChevronLeft size={17} /> Retour aux formations</button>
+        <ol className="training-steps"><li className="is-done">Panier</li><li className="is-current">Informations</li><li>Paiement</li></ol>
+        <div className="training-checkout-layout">
+          <form action="/api/checkout" method="get" referrerPolicy="no-referrer" onSubmit={submit}>
+            <input type="hidden" name="courseIds" value={items.map(({ id }) => id).join(',')} />
+            <p>Étape 2 sur 3</p>
+            <h1>Vos informations</h1>
+            <span>Nous les utilisons uniquement pour votre commande et vos accès.</span>
+            <div className="training-fields">
+              {fields.map(([name, label, type]) => (
+                <label key={name} className={touched[name] ? (valid(name) ? 'is-valid' : 'is-invalid') : ''}>
+                  {label}
+                  <input required name={name} type={type} inputMode={type === 'tel' ? 'tel' : undefined} autoComplete={AUTOCOMPLETE[name]} value={customer[name]} onBlur={() => setTouched({ ...touched, [name]: true })} onChange={update} />
+                  {touched[name] && !valid(name) && <small>{name === 'email' ? 'Saisis une adresse e-mail valide.' : name === 'phone' ? 'Saisis un numéro valide.' : 'Ce champ est requis.'}</small>}
+                </label>
+              ))}
+            </div>
+            <button className="training-action" type="submit"><Lock size={17} /> Procéder au paiement sécurisé</button>
+            <em><Lock size={13} /> Paiement sécurisé avec Stripe</em>
+          </form>
+          <aside className="training-checkout-summary">
+            <p>Votre commande</p>
+            {offerNote && <small className="training-offer-note">{offerNote}</small>}
+            {items.map((item) => <div key={item.id}><span>{item.title}</span>{!bundled && <strong>{euro(item.price)}</strong>}</div>)}
+            <div className="training-total"><span>Total</span><strong>{bundled && <s>{euro(catalogTotal)}</s>}{euro(total)}</strong></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  )
 }

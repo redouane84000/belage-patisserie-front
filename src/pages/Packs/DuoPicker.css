@@ -1,0 +1,138 @@
+.duo-picker__panel {
+  padding: 30px;
+  border: 1px solid #eadaca;
+  border-radius: 22px;
+  background: #fff;
+}
+.duo-picker__panel > p {
+  margin: 0;
+  color: #a8692f;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.duo-picker__panel h1 {
+  margin: 8px 0 0;
+  font-family: Georgia, serif;
+  font-size: 40px;
+  font-weight: 500;
+  color: #2b1f18;
+}
+.duo-picker__panel > span {
+  display: block;
+  max-width: 46rem;
+  margin-top: 10px;
+  color: #756458;
+  line-height: 1.55;
+}
+.duo-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+.duo-picker__grid button {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #eadaca;
+  border-radius: 18px;
+  background: #fffdfb;
+  text-align: left;
+  cursor: pointer;
+}
+.duo-picker__photo { position: relative; }
+.duo-picker__grid img {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.duo-picker__photo i {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #6d825d;
+  color: #fff;
+}
+.duo-picker__grid strong {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #2b1f18;
+}
+.duo-picker__grid em {
+  color: #a8692f;
+  font-style: normal;
+  font-weight: 700;
+}
+.duo-picker__grid button.is-selected {
+  border-color: #a8692f;
+  box-shadow: 0 0 0 3px rgba(168, 105, 47, .16);
+}
+.duo-picker__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+}
+.duo-picker__bar p {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: #2b1f18;
+}
+.duo-picker__bar s {
+  color: #b45454;
+  font-size: 18px;
+}
+.duo-picker__bar button {
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #2b1f18;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.duo-picker__bar button:disabled {
+  background: #d9c8b8;
+  cursor: not-allowed;
+}
+@media (max-width: 760px) {
+  .duo-picker__panel { padding: 22px 16px; }
+  .duo-picker__panel h1 { font-size: 30px; }
+  .duo-picker__grid { grid-template-columns: 1fr; }
+  .duo-picker__grid button { grid-template-columns: 96px minmax(0, 1fr); align-items: center; }
+  .duo-picker__photo { grid-row: 1 / span 2; }
+  .duo-picker__grid img { height: 96px; }
+  .duo-picker__bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    margin: 18px -16px -22px;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    border-top: 1px solid #eadaca;
+    border-radius: 0 0 22px 22px;
+    background: rgba(255, 253, 251, .97);
+    box-shadow: 0 -12px 24px rgba(43, 31, 24, .06);
+  }
+  .duo-picker__bar p { font-size: 24px; }
+  .duo-picker__bar s { font-size: 15px; }
+  .duo-picker__bar button { width: 100%; }
+}

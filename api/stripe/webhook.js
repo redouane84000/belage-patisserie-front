@@ -1,5 +1,6 @@
 import Stripe from 'stripe'
 import { checkoutItem } from '../../server/stripe/catalog.js'
+import { OFFER_ENDS_AT } from '../../server/stripe/offers.js'
 import { stripeSecretKey, stripeWebhookSecret } from '../../server/stripe/config.js'
 import { supabaseAdmin } from '../../server/supabase/admin.js'
 import { sendTrainingPurchaseEmail } from '../../server/email/training.js'
@@ -31,9 +32,11 @@ export default async function handler(req, res) {
       }
       const session = event.data.object
       const courseIds = session.metadata?.courseIds?.split(',') || []
-      const item = checkoutItem(courseIds)
-      if (!item) return res.status(400).send('Invalid course selection')
-      if (session.amount_total !== item.unitAmount || session.currency !== 'eur') {
+      const pricedAt = Number(session.created) ? new Date(session.created * 1000) : new Date()
+      const candidates = [checkoutItem(courseIds, pricedAt), checkoutItem(courseIds, OFFER_ENDS_AT)].filter(Boolean)
+      if (!candidates.length) return res.status(400).send('Invalid course selection')
+      const item = candidates.find((candidate) => candidate.unitAmount === session.amount_total)
+      if (!item || session.currency !== 'eur') {
         console.error('Stripe amount mismatch', { sessionId: session.id })
         return res.status(400).send('Amount validation failed')
       }

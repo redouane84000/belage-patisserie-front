@@ -1,5 +1,5 @@
 import { TRAINING_PRODUCTS } from '../data/trainingProducts'
-import { CATALOG_COURSES, PACK_OFFER, courseMeta } from './courseMeta'
+import { CATALOG_COURSES, packOffer, courseMeta } from './courseMeta'
 import { COURSE_ASSETS } from './courseAssets'
 
 const WHY = {
@@ -43,22 +43,25 @@ const FAQ = {
 
 export function productLanding(slug) {
   if (slug === 'pack-complet' || slug === 'pack') {
+    const pack = packOffer()
     return {
       kind: 'pack',
-      title: PACK_OFFER.title,
-      priceLabel: PACK_OFFER.priceLabel,
-      crossedLabel: PACK_OFFER.crossedLabel,
-      discountLabel: PACK_OFFER.discountLabel,
-      price: PACK_OFFER.price,
+      title: pack.title,
+      priceLabel: pack.priceLabel,
+      crossedLabel: pack.crossedLabel,
+      discountLabel: pack.discountLabel,
+      price: pack.price,
       checkout: '/packs?acheter=trio',
       eyebrow: 'Les 3 formations',
-      lead: 'Layer Cake, Flower Cupcake et Wedding Cake dans une seule commande, au tarif pack.',
+      lead: pack.blackFriday
+        ? 'Layer Cake, Flower Cupcake et Wedding Cake dans une seule commande, au tarif Black Friday.'
+        : 'Layer Cake, Flower Cupcake et Wedding Cake dans une seule commande, au tarif pack.',
       duration: '3 formations',
       chapterLabel: `${CATALOG_COURSES.reduce((sum, course) => sum + course.chapterCount, 0)} chapitres au total`,
       outcomes: CATALOG_COURSES.map((course) => course.title),
       why: [
         { icon: 'i-books', title: 'Les trois programmes', text: 'Vous recevez l’accès aux trois formations déjà proposées à l’unité.' },
-        { icon: 'i-check', title: 'Un seul paiement', text: `Le pack est à ${PACK_OFFER.priceLabel} au lieu de ${PACK_OFFER.crossedLabel}.` },
+        { icon: 'i-check', title: 'Un seul paiement', text: `Le pack est à ${pack.priceLabel} au lieu de ${pack.crossedLabel}.` },
         { icon: 'i-clock', title: 'À votre rythme', text: 'Chaque formation reste consultable séparément dans votre espace.' },
       ],
       faq: [

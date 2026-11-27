@@ -3,8 +3,9 @@ import IconSprite, { Ico } from '../../components/refonte/IconSprite'
 import SiteHeader from '../../components/refonte/SiteHeader'
 import SiteFooter from '../../components/refonte/SiteFooter'
 import MobileTabBar from '../../components/refonte/MobileTabBar'
+import BlackFridayBanner from '../../components/BlackFridayHero/BlackFridayBanner'
 import { COURSE_ASSETS } from '../../content/courseAssets'
-import { CATALOG_COURSES, PACK_OFFER } from '../../content/courseMeta'
+import { CATALOG_COURSES, packOffer } from '../../content/courseMeta'
 
 const CARD_COPY = {
   'layer-cake': 'Apprenez à réaliser un layer cake stable, élégant et gourmand.',
@@ -13,12 +14,14 @@ const CARD_COPY = {
 }
 
 export default function Home() {
+  const offer = packOffer()
   return (
-    <div className="bl page-home">
+    <div className={`bl page-home${offer.blackFriday ? ' has-bf' : ''}`}>
       <IconSprite />
-      <SiteHeader />
+      <SiteHeader variant={offer.blackFriday ? 'bar' : 'overlay'} />
 
       <main>
+        <BlackFridayBanner />
         <section className="hero" aria-labelledby="hero-title">
           <figure className="hero-photo">
             <picture>
@@ -129,14 +132,14 @@ export default function Home() {
                 <img src={COURSE_ASSETS.pack.decor} alt="" width="332" height="512" loading="lazy" />
               </figure>
               <div className="pack-body">
-                <h3>{PACK_OFFER.title}</h3>
+                <h3>{offer.title}</h3>
                 <p className="pack-desc">Accédez aux 3 formations et maîtrisez toutes les techniques de la pâtisserie moderne.</p>
                 <ul className="meta">
                   <li><Ico name="i-books" />3 formations</li>
                   <li><Ico name="i-clock" />À votre rythme</li>
                 </ul>
                 <div className="pack-buy">
-                  <p className="pack-price"><strong>{PACK_OFFER.priceLabel}</strong><s>{PACK_OFFER.crossedLabel}</s></p>
+                  <p className="pack-price"><strong>{offer.priceLabel}</strong><s>{offer.crossedLabel}</s></p>
                   <Link className="btn btn--champ" to="/formations/pack-complet">
                     Découvrir le pack <Ico name="i-arrow" className="arr" />
                   </Link>
@@ -144,18 +147,18 @@ export default function Home() {
               </div>
             </div>
 
-            <Link className="mpack only-m" to="/packs?acheter=trio" aria-label={`${PACK_OFFER.title}, les 3 formations, ${PACK_OFFER.priceLabel}`}>
+            <Link className="mpack only-m" to="/packs?acheter=trio" aria-label={`${offer.title}, les 3 formations, ${offer.priceLabel}`}>
               <figure className="ph">
                 <img src={COURSE_ASSETS.pack.mobile} alt="" width="296" height="308" loading="lazy" />
               </figure>
               <div className="mpack-body">
                 <h3>Pack Complet</h3>
                 <p className="sub">Les 3 formations</p>
-                <span className="mbadge">{PACK_OFFER.discountLabel}</span>
+                <span className="mbadge">{offer.discountLabel}</span>
                 <hr />
                 <p className="mprice">
-                  <s>{PACK_OFFER.crossedLabel}</s>
-                  <strong>{PACK_OFFER.priceLabel}</strong>
+                  <s>{offer.crossedLabel}</s>
+                  <strong>{offer.priceLabel}</strong>
                   <Ico name="i-chev" className="chev" />
                 </p>
               </div>
