@@ -1143,7 +1143,6 @@ export function mountBlackFridayHero(root, { deadline } = {}) {
       c.rx += (c.trx - c.rx) * k;
       c.ry += (c.try - c.ry) * k;
       c.hover += (c.thover - c.hover) * k;
-      c.tilt.style.transform = `perspective(1100px) rotateX(${c.rx.toFixed(3)}deg) rotateY(${c.ry.toFixed(3)}deg) translateZ(${(c.hover * 10).toFixed(2)}px)`;
       c.glare.style.setProperty("--gx", `${c.gx.toFixed(1)}%`);
       c.glare.style.setProperty("--gy", `${c.gy.toFixed(1)}%`);
       c.shadow.style.transform = `translate3d(${(-c.ry * 1.8).toFixed(2)}px, ${(c.rx * 1.4 + c.hover * 10).toFixed(2)}px, 0) scale(${(1 + c.hover * 0.05).toFixed(3)})`;
