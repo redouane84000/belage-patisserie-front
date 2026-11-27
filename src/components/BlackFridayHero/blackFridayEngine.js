@@ -1066,21 +1066,8 @@ export function mountBlackFridayHero(root, { deadline } = {}) {
     buttons.forEach((b) => {
       b.el.classList.add("is-mag");
       b.el.style.transition = "none";
-      on(b.el, "pointerenter", () => {
-        b.rect = b.el.getBoundingClientRect();
-      });
-      on(b.el, "pointermove", (e) => {
-        if (!b.rect) b.rect = b.el.getBoundingClientRect();
-        const dx = e.clientX - (b.rect.left + b.rect.width / 2);
-        const dy = e.clientY - (b.rect.top + b.rect.height / 2);
-        b.tmx = clamp(dx * 0.22, -11, 11);
-        b.tmy = clamp(dy * 0.34, -7, 7);
-      });
       on(b.el, "pointerleave", () => {
-        b.tmx = 0;
-        b.tmy = 0;
         b.tpress = 1;
-        b.rect = null;
       });
       on(b.el, "pointerdown", () => {
         b.tpress = 0.955;
