@@ -38,8 +38,14 @@ export default async function handler(req, res) {
   }).select('*').single()
   if (error || !data) return res.status(503).json({ error: 'La demande ne peut pas être enregistrée pour le moment.' })
 
+  const { data: plays } = await supabaseAdmin
+    .from('content_play_starts')
+    .select('course_id, one_second_at')
+    .eq('email', email)
+    .not('one_second_at', 'is', null)
+
   try {
-    const resendId = await sendWithdrawalEmails(data)
+    const resendId = await sendWithdrawalEmails(data, plays || [])
     await supabaseAdmin.from('withdrawal_requests').update({
       acknowledgement_sent_at: new Date().toISOString(),
       resend_id: resendId,

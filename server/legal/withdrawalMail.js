@@ -12,11 +12,26 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;')
 }
 
+const COURSE_LABELS = {
+  'layer-cake': 'Layer Cake',
+  'flower-cupcake': 'Flower Cupcake',
+  'wedding-cake': 'Wedding Cake',
+}
+
 function when(value) {
   return new Date(value).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })
 }
 
-export function withdrawalHtml(request) {
+function playbackFacts(plays) {
+  const proved = (plays || []).filter((row) => row.one_second_at)
+  if (!proved.length) {
+    return '<p>Aucune seconde de lecture n’est enregistrée pour cet e-mail. Aucune perte du droit de rétractation n’est donc affirmée par cet accusé.</p>'
+  }
+  const lines = proved.map((row) => `${COURSE_LABELS[row.course_id] || row.course_id} le ${when(row.one_second_at)}`)
+  return `<p>Une lecture d’au moins une seconde est enregistrée : ${escapeHtml(lines.join(' ; '))}. Si les conditions de l’article L221-28, 13° du code de la consommation sont réunies pour cette commande, le droit de rétractation est déjà éteint. Enregistrer la vidéo ne le rétablit pas. La demande est néanmoins examinée : aucun remboursement n’est automatique.</p>`
+}
+
+export function withdrawalHtml(request, plays = []) {
   return `
     <h1>Accusé de réception de votre rétractation</h1>
     <p>Nous avons reçu votre demande le ${escapeHtml(when(request.received_at))} (heure de Paris).</p>
@@ -26,15 +41,16 @@ export function withdrawalHtml(request) {
     Commande : ${escapeHtml(request.order_reference || 'non précisée')}<br/>
     Date de commande indiquée : ${escapeHtml(request.order_date || 'non précisée')}</p>
     <p>${escapeHtml(request.declaration)}</p>
+    ${playbackFacts(plays)}
     <p>Cette demande est examinée par ${escapeHtml(SELLER.person)}. Aucun remboursement et aucun retrait d’accès ne sont automatiques. Vos garanties légales restent applicables.</p>
     <p>${escapeHtml(SELLER.brand)} — ${escapeHtml(SELLER.person)}, entrepreneur individuel<br/>SIRET ${escapeHtml(SELLER.siret)}<br/>${escapeHtml(SELLER.email)}</p>
   `
 }
 
-export async function sendWithdrawalEmails(request) {
+export async function sendWithdrawalEmails(request, plays = []) {
   if (!process.env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not configured')
   const resend = new Resend(process.env.RESEND_API_KEY)
-  const html = withdrawalHtml(request)
+  const html = withdrawalHtml(request, plays)
   const { data, error } = await resend.emails.send({
     from,
     to: request.email,

@@ -1,4 +1,4 @@
-export const TERMS_VERSION = '2026-11-30'
+export const TERMS_VERSION = '2026-11-30-2'
 export const TERMS_UPDATED = '30 novembre 2026'
 
 export const CONSENT_TEXTS = {
@@ -89,7 +89,8 @@ export const PAGES = [
       p('L’accès est ouvert dans l’espace personnel, sans durée fixe, tant que la plateforme est exploitée. Il est personnel. La cliente conserve ses identifiants et ne les partage pas. Une interruption technique brève peut survenir pour la maintenance. Elle ne retire pas l’accès déjà ouvert.'),
       h('retractation', 'Rétractation'),
       p('La cliente consommateur dispose de 14 jours à compter de la commande pour se rétracter, sans motif. La demande se fait depuis la page ', { label: 'Renoncer au contrat ici', href: '/retractation' }, ' ou par e-mail à ', mail, '.'),
-      p('Ce droit est perdu seulement si trois conditions sont réunies : la fourniture du contenu a commencé avant la fin des 14 jours, la cliente a demandé expressément cette fourniture anticipée et a reconnu perdre son droit, et le vendeur lui a confirmé cet accord sur un support durable. Le seul paiement, ou une case non enregistrée, ne suffit pas. Les garanties légales restent dues même lorsque le droit de rétractation est perdu.'),
+      p('Ce droit est perdu seulement si trois conditions sont réunies : la fourniture du contenu a commencé avant la fin des 14 jours, la cliente a demandé expressément cette fourniture anticipée et a reconnu perdre son droit, et le vendeur lui a confirmé cet accord sur un support durable. Le seul paiement, l’ouverture du compte, ou une case non enregistrée, ne suffit pas. Les garanties légales restent dues même lorsque le droit de rétractation est perdu.'),
+      p('La fourniture commence lorsque la vidéo est mise en lecture dans l’espace personnel et qu’au moins une seconde est réellement lue. Le vendeur conserve la date et l’heure de cette première seconde. À partir de ce moment, si les trois conditions sont réunies, le droit de rétractation est éteint. Copier, télécharger ou enregistrer la formation, y compris pendant cette seconde, ne le fait pas renaître : le contenu a déjà été fourni.'),
       p('Si les informations sur la rétractation n’ont pas été fournies, le délai est prolongé dans les conditions de l’article L221-20 du code de la consommation. Le remboursement d’une rétractation valable intervient dans les 14 jours suivant la demande, par le même moyen de paiement, sans frais.'),
       h('garantie', 'Garantie légale'),
       p('Le contenu numérique est couvert par la garantie légale de conformité des articles L224-25-1 et suivants du code de la consommation. Le vendeur répond des défauts de conformité qui apparaissent dans les deux ans suivant la fourniture. La cliente peut d’abord demander la mise en conformité, notamment le rétablissement de l’accès, puis, si cela échoue, une réduction du prix ou la résolution de la commande. Cette garantie ne promet pas un résultat commercial ou technique personnel.'),
@@ -115,7 +116,7 @@ export const PAGES = [
       ul([
         'utiliser son compte pour elle-même',
         'ne pas transmettre ses identifiants',
-        'ne pas enregistrer, copier ou rediffuser les vidéos en dehors des exceptions légales',
+        'ne pas enregistrer, copier ou rediffuser les vidéos en dehors des exceptions légales ; un enregistrement ne rétablit pas un droit de rétractation déjà éteint par le commencement de la lecture',
         'ne pas revendre l’accès ni l’intégrer à une offre payante',
         'ne pas tenter de contourner les contrôles d’accès',
         'utiliser les techniques enseignées en respectant les règles d’hygiène et de sécurité qui lui incombent dans sa propre activité',
@@ -137,6 +138,7 @@ export const PAGES = [
         'contenu de la commande, montant et référence de paiement, pour la preuve de la vente',
         'identifiants de connexion, gérés par le service d’authentification',
         'progression des leçons, aujourd’hui conservée dans le navigateur de l’étudiante',
+        'date et heure de la première lecture d’une formation, et le moment où une seconde de lecture est atteinte, pour examiner une rétractation',
         'échanges de réclamation ou de rétractation',
       ]),
       p('Le numéro de carte est saisi sur la page de Stripe et n’est pas enregistré par Bel Âge Pâtisserie. Aucune donnée n’est vendue.'),
@@ -146,10 +148,11 @@ export const PAGES = [
         'envoyer la confirmation et les identifiants : contrat',
         'conserver la preuve de la vente et répondre à une obligation comptable : obligation légale',
         'répondre à une réclamation ou une rétractation : obligation légale et contrat',
+        'conserver la preuve qu’une seconde de la formation a été lue : contrat et obligation de prouver le commencement de la fourniture',
         'sécuriser les connexions : intérêt légitime',
         'mesurer l’audience du site, sans publicité : intérêt légitime',
       ]),
-      p('Lorsque l’enregistrement des consentements de commande sera activé, seront conservés le texte accepté, la version des conditions, l’heure et la commande correspondante, pour prouver le contrat. Aucun consentement ancien n’est reconstitué.'),
+      p('Pour chaque nouvelle commande, sont conservés le texte accepté, la version des conditions, l’heure et la commande correspondante, lorsque cet enregistrement a réussi. Aucun consentement ancien n’est reconstitué. La première seconde de lecture est conservée le temps nécessaire à l’examen d’une rétractation et, au plus, pendant la durée de conservation des pièces de la commande.'),
       h('destinataires', 'Destinataires'),
       ul([
         'Supabase, hébergement de la base en Union européenne (Francfort), pour les comptes et les commandes',
@@ -184,6 +187,7 @@ export const PAGES = [
       p('Cette page permet à une consommatrice d’exercer son droit de rétractation lorsqu’il est encore ouvert.'),
       h('delai', 'Délai'),
       p('Le délai est de 14 jours à compter de la commande. Il peut être plus long si les informations sur ce droit n’ont pas été fournies. Il est perdu uniquement dans le cas prévu par l’article L221-28, 13° du code de la consommation : fourniture déjà commencée, demande expresse de cette fourniture, reconnaissance de la perte du droit, et confirmation de cet accord par le vendeur sur un support durable.'),
+      p('La fourniture commence à la première seconde réellement lue dans l’espace personnel. Le vendeur en conserve l’heure. Enregistrer la vidéo ne rend pas le droit : une fois cette seconde lue, et si les conditions légales sont réunies, la rétractation est éteinte. Sans cette seconde enregistrée, la perte du droit n’est pas affirmée.'),
       h('demande', 'Envoyer la demande'),
       p('Écrivez à ', mail, ' ou par courrier à ', SELLER.person, ', ', SELLER.address, '. Indiquez votre nom, la formation, la référence ou la date de commande, et l’adresse e-mail à laquelle vous voulez recevoir l’accusé. Le vendeur accuse réception par e-mail et examine la demande. Aucun remboursement n’est déclenché automatiquement, et l’accès n’est pas retiré automatiquement.'),
       h('formulaire', 'Formulaire type'),
