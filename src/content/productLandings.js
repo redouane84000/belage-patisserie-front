@@ -1,6 +1,7 @@
 import { TRAINING_PRODUCTS } from '../data/trainingProducts'
 import { CATALOG_COURSES, packOffer, courseMeta, euro } from './courseMeta'
 import { COURSE_ASSETS } from './courseAssets'
+import { CREATIONS } from './creations'
 import { UPCOMING_COURSES } from './upcomingCourses'
 
 const WHY = {
@@ -45,6 +46,30 @@ const PREVIEW_TITLE = 'Voici le gâteau que vous allez réaliser'
 function coursePreviewItem(id, label) {
   const preview = PREVIEW[id]
   return preview ? { src: COURSE_ASSETS[id].product, thumb: preview.thumb, alt: preview.alt, label } : null
+}
+
+const CREATIONS_TITLE = { title: 'Des gâteaux similaires,', accent: 'issus de nos créations' }
+
+function courseCreations(id) {
+  return CREATIONS[id] && {
+    ...CREATIONS_TITLE,
+    note: 'Les décors varient selon les commandes : la formation enseigne le gâteau présenté plus haut.',
+    ...CREATIONS[id],
+  }
+}
+
+/** Les photos des trois formations, en alternant les types de gâteaux. */
+function packCreations() {
+  const lists = CATALOG_COURSES.map((course) =>
+    (CREATIONS[course.id]?.items || []).map((item) => ({ ...item, tag: course.title })))
+  const rounds = Math.max(0, ...lists.map((list) => list.length))
+  const items = Array.from({ length: rounds }, (_, index) => lists.map((list) => list[index])).flat().filter(Boolean)
+  return items.length > 0 && {
+    ...CREATIONS_TITLE,
+    lead: 'Layer cakes, wedding cakes et bouquets réalisés par Bel Âge Pâtisserie.',
+    note: 'Les décors varient selon les commandes : chaque formation enseigne le gâteau présenté sur sa page.',
+    items,
+  }
 }
 
 const FAQ = {
@@ -103,6 +128,7 @@ export function productLanding(slug) {
         title: 'Voici les gâteaux que vous allez réaliser',
         items: CATALOG_COURSES.map((course) => coursePreviewItem(course.id, course.title)).filter(Boolean),
       },
+      creations: packCreations(),
       courses: CATALOG_COURSES,
     }
   }
@@ -161,6 +187,7 @@ export function productLanding(slug) {
       title: PREVIEW[product.id].title || PREVIEW_TITLE,
       items: [coursePreviewItem(product.id, product.title)],
     },
+    creations: courseCreations(product.id),
     checkout: `/packs?acheter=${product.id}`,
   }
 }

@@ -9,6 +9,7 @@ import { productLanding } from '../../content/productLandings'
 import { promoVideos } from '../../content/promoVideos'
 import { BEL_AGE_SOCIAL } from '../../data/resources'
 import ProductPreview from './ProductPreview'
+import CreationsGallery from './CreationsGallery'
 import './product-landing.css'
 
 export default function TrainingProduct() {
@@ -219,6 +220,8 @@ export default function TrainingProduct() {
             </div>
           </section>
         )}
+
+        {page.creations && <CreationsGallery key={slug} {...page.creations} />}
 
         {page.why?.length > 0 && (
           <section className="lp-sec lp-sec--ivory" aria-labelledby="lp-why">
