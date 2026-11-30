@@ -1,6 +1,7 @@
 import { TRAINING_PRODUCTS } from '../data/trainingProducts'
-import { CATALOG_COURSES, packOffer, courseMeta } from './courseMeta'
+import { CATALOG_COURSES, packOffer, courseMeta, euro } from './courseMeta'
 import { COURSE_ASSETS } from './courseAssets'
+import { UPCOMING_COURSES } from './upcomingCourses'
 
 const WHY = {
   'layer-cake': [
@@ -21,6 +22,29 @@ const WHY = {
     { icon: 'i-clock', title: '55 min 54 s', text: 'Les 12 modules suivent la vidéo, du premier étage aux finitions Vintage Cake.' },
     { icon: 'i-check', title: 'Finitions de pièce montée', text: 'Lissage, angles, pochage entre étages et recette bonus de la crème BBC.' },
   ],
+}
+
+/** Photo du gâteau réellement enseigné, affichée en miniature dans le haut de page (agrandissable). */
+const PREVIEW = {
+  'layer-cake': {
+    thumb: '/media/products/layer-cake-thumb.webp',
+    alt: 'Layer cake blanc décor Vintage, framboises et rubans rouges',
+  },
+  'flower-cupcake': {
+    title: 'Voici le bouquet que vous allez réaliser',
+    thumb: '/media/products/flower-cupcake-thumb.webp',
+    alt: 'Bouquet de cupcakes fleuris : roses, dahlias et marguerites en crème',
+  },
+  'wedding-cake': {
+    thumb: '/media/products/wedding-cake-thumb.webp',
+    alt: 'Pièce montée blanche à trois étages, décor Vintage',
+  },
+}
+const PREVIEW_TITLE = 'Voici le gâteau que vous allez réaliser'
+
+function coursePreviewItem(id, label) {
+  const preview = PREVIEW[id]
+  return preview ? { src: COURSE_ASSETS[id].product, thumb: preview.thumb, alt: preview.alt, label } : null
 }
 
 const FAQ = {
@@ -75,7 +99,33 @@ export function productLanding(slug) {
         src: COURSE_ASSETS[course.id].product,
         alt: COURSE_ASSETS[course.id].alt,
       })),
+      preview: {
+        title: 'Voici les gâteaux que vous allez réaliser',
+        items: CATALOG_COURSES.map((course) => coursePreviewItem(course.id, course.title)).filter(Boolean),
+      },
       courses: CATALOG_COURSES,
+    }
+  }
+
+  const upcoming = UPCOMING_COURSES.find((item) => item.slug === slug)
+  if (upcoming) {
+    const priceLabel = euro(upcoming.price)
+    const photo = { src: upcoming.photo, alt: upcoming.alt }
+    return {
+      ...upcoming,
+      kind: 'upcoming',
+      priceLabel,
+      gallery: [photo],
+      preview: {
+        title: PREVIEW_TITLE,
+        items: [{ ...photo, thumb: upcoming.thumb, label: upcoming.title }],
+      },
+      faq: [
+        { q: `Quand la formation ${upcoming.title} sera-t-elle disponible ?`, a: 'Dès que les vidéos du cours seront en ligne. Aucune date n’est encore annoncée.' },
+        { q: 'Combien coûtera-t-elle ?', a: `${priceLabel}, à l’unité.` },
+        { q: 'Peut-on déjà la réserver ?', a: 'Non. Elle ne peut pas encore être achetée et aucun paiement n’est demandé avant son ouverture.' },
+        { q: 'Est-elle incluse dans les packs ?', a: 'Non. Le Pack Duo et le Pack Complet portent sur Layer Cake, Flower Cupcake et Wedding Cake.' },
+      ],
     }
   }
 
@@ -107,6 +157,10 @@ export function productLanding(slug) {
     gallery: assets.gallery,
     photo: assets.product,
     alt: assets.alt,
+    preview: PREVIEW[product.id] && {
+      title: PREVIEW[product.id].title || PREVIEW_TITLE,
+      items: [coursePreviewItem(product.id, product.title)],
+    },
     checkout: `/packs?acheter=${product.id}`,
   }
 }

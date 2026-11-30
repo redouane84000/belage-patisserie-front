@@ -4,8 +4,12 @@ import SiteHeader from '../../components/refonte/SiteHeader'
 import SiteFooter from '../../components/refonte/SiteFooter'
 import MobileTabBar from '../../components/refonte/MobileTabBar'
 import BlackFridayBanner from '../../components/BlackFridayHero/BlackFridayBanner'
+import SmartphoneVideoShowcase from '../../components/SmartphoneVideoShowcase/SmartphoneVideoShowcase'
 import { COURSE_ASSETS } from '../../content/courseAssets'
 import { CATALOG_COURSES, packOffer } from '../../content/courseMeta'
+import { promoVideos } from '../../content/promoVideos'
+import { UPCOMING_COURSES } from '../../content/upcomingCourses'
+import './home-reels.css'
 
 const CARD_COPY = {
   'layer-cake': 'Apprenez à réaliser un layer cake stable, élégant et gourmand.',
@@ -78,6 +82,28 @@ export default function Home() {
             <path d="M0 96V58C260 74 560 78 860 62S1290 22 1440 30v66z" fill="#F8EFE9" />
             <path d="M700 70C960 58 1180 30 1440 34" fill="none" stroke="rgba(226,190,140,.55)" strokeWidth="1.4" />
           </svg>
+        </section>
+
+        <section className="reels" aria-labelledby="reels-title">
+          <div className="wrap reels-head">
+            <p className="kicker">En vidéo</p>
+            <h2 className="h2" id="reels-title">Nos créations <em>en&nbsp;mouvement</em></h2>
+          </div>
+          <SmartphoneVideoShowcase
+            clips={promoVideos('home')}
+            label="Extraits vidéo : Layer Cake, Flower Cupcake et Wedding Cake"
+            tone="light"
+          />
+          {UPCOMING_COURSES.map((course) => (
+            <Link key={course.id} className="reels-new" to={`/formations/${course.slug}`}>
+              <img src={course.thumb} alt="" width="240" height="300" loading="lazy" decoding="async" />
+              <span className="reels-new__text">
+                <em>Nouveau</em>
+                <strong>La formation {course.title} arrive bientôt</strong>
+                <span>Découvrir le gâteau <Ico name="i-arrow" /></span>
+              </span>
+            </Link>
+          ))}
         </section>
 
         <section className="sec" id="formations" aria-labelledby="sec-title">

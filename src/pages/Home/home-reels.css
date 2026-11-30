@@ -1,0 +1,33 @@
+/* Accueil : section des trois téléphones vidéo */
+.reels{position:relative;padding:40px 0 30px;background:#F8EFE9;overflow-x:clip}
+.reels-head{text-align:center}
+.reels .svs{margin-top:10px}
+.reels-new{
+  display:flex;align-items:center;gap:14px;width:fit-content;max-width:calc(100% - 40px);
+  margin:24px auto 0;padding:8px 18px 8px 8px;border-radius:18px;
+  color:#2A1015;text-align:left;
+  background:#FFFCFA;
+  box-shadow:inset 0 0 0 1px #EAD6CB,0 14px 30px -22px rgba(74,10,23,.45);
+  transition:box-shadow .3s ease,transform .45s var(--ease-out);
+}
+.reels-new img{flex:none;width:52px;height:65px;object-fit:cover;border-radius:11px;box-shadow:0 0 0 2px #EBD7B4}
+.reels-new__text{display:grid;gap:4px;min-width:0}
+.reels-new em{
+  justify-self:start;padding:3px 9px;border-radius:999px;
+  font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#3A0A12;background:linear-gradient(180deg,#FDF0D9,#E2BF8A);
+}
+.reels-new strong{font-family:var(--serif);font-weight:500;font-size:16.5px;line-height:1.25}
+.reels-new__text > span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#7A1530}
+.reels-new .ico{width:15px;height:15px}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .reels-new:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #DDBFAF,0 18px 34px -22px rgba(74,10,23,.55)}
+}
+
+@media (min-width:768px){
+  .reels{padding:70px 0 52px}
+  .reels .svs{margin-top:22px}
+  .reels-new{margin-top:28px;padding-right:24px}
+  .reels-new img{width:58px;height:72px}
+  .reels-new strong{font-size:18px}
+}
