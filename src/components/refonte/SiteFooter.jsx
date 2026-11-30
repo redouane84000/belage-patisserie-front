@@ -4,6 +4,7 @@ import {
   BEL_AGE_WHATSAPP,
   BEL_AGE_WHATSAPP_DISPLAY,
 } from '../../data/resources'
+import { LEGAL_LINKS, SELLER } from '../../../server/legal/documents.js'
 import { Ico } from './IconSprite'
 
 export default function SiteFooter() {
@@ -25,9 +26,9 @@ export default function SiteFooter() {
           <h4>Besoin d’aide ?</h4>
           <ul className="ftr-contact">
             <li>
-              <a href="mailto:contact@belage-patisserie.fr">
+              <a href={`mailto:${SELLER.email}`}>
                 <span className="c"><Ico name="i-mail" /></span>
-                contact@belage-patisserie.fr
+                {SELLER.email}
               </a>
             </li>
             <li>
@@ -53,7 +54,12 @@ export default function SiteFooter() {
       <div className="ftr-bot">
         <p>© 2026 Bel Âge Pâtisserie — Formations en ligne · Tous droits réservés</p>
         <nav aria-label="Liens légaux">
-          <Link to="/mentions-legales">Mentions légales</Link>
+          {LEGAL_LINKS.map((link, index) => (
+            <span key={link.to}>
+              {index > 0 && <i aria-hidden="true">·</i>}
+              <Link to={link.to}>{link.label}</Link>
+            </span>
+          ))}
         </nav>
       </div>
     </footer>

@@ -68,3 +68,10 @@
 @media(max-width:760px){.training-store{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .training-action{min-height:52px}
 }
+.training-consents{margin:18px 0 8px;padding:16px;border:1px solid #eadaca;border-radius:16px;background:#fffaf6}
+.training-consents legend{padding:0 6px;color:#6c4322;font-size:13px;font-weight:800}
+.training-consents p{margin:8px 0 12px;color:#554236;font-size:14px;line-height:1.5}
+.training-consents a{color:#8a5a28;font-weight:800}
+.training-consents label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;margin:12px 0;color:#2a2118;font-size:14px;font-weight:600;line-height:1.45}
+.training-consents input{width:18px;height:18px;margin-top:2px;accent-color:#6c4322}
+.training-action:disabled{opacity:.45;cursor:not-allowed}

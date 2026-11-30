@@ -4,6 +4,7 @@ import { OFFER_ENDS_AT } from '../../server/stripe/offers.js'
 import { stripeSecretKey, stripeWebhookSecret } from '../../server/stripe/config.js'
 import { supabaseAdmin } from '../../server/supabase/admin.js'
 import { sendTrainingPurchaseEmail } from '../../server/email/training.js'
+import { linkConsent } from '../../server/legal/consents.js'
 import { allocateUsername, generateReadablePassword } from '../../server/training/credentials.js'
 
 export const config = { api: { bodyParser: false } }
@@ -70,7 +71,22 @@ export default async function handler(req, res) {
       const { error: accessError } = await supabaseAdmin.from('course_access').upsert(item.courseIds.map((course_id) => ({ user_id: profile.id, course_id, active: true })), { onConflict: 'user_id,course_id' })
       if (accessError) throw accessError
       console.info('[Stripe Webhook] Supabase account processed')
-      await sendTrainingPurchaseEmail({ email, firstName, lastName, courseName: item.title, amount: item.unitAmount, username: profile.username, password, isNew, orderReference: session.id })
+      let consent = null
+      try {
+        consent = await linkConsent(supabaseAdmin, {
+          consentId: session.metadata?.consentId,
+          email,
+          courseIds: item.courseIds,
+          amountCents: item.unitAmount,
+          sessionId: session.id,
+        })
+      } catch (consentError) {
+        console.error('[Stripe Webhook] consent link skipped', consentError.message)
+      }
+      const orderDate = Number(session.created)
+        ? new Date(session.created * 1000).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })
+        : ''
+      await sendTrainingPurchaseEmail({ email, firstName, lastName, courseName: item.title, amount: item.unitAmount, username: profile.username, password, isNew, orderReference: session.id, consent, orderDate })
       await supabaseAdmin.from('purchases').update({ email_sent_at: new Date().toISOString() }).eq('stripe_checkout_session_id', session.id)
     }
 

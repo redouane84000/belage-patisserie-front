@@ -1,6 +1,7 @@
 import { Check, CheckCircle2, ChevronLeft, CreditCard, Lock, Plus, ShoppingBag, Sparkles, Trash2, X } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { CONSENT_TEXTS } from '../../../server/legal/documents.js'
 import { FORMATION_MASTERCLASS } from '../../data/resources'
 import './TrainingStore.css'
 
@@ -53,15 +54,52 @@ const AUTOCOMPLETE = { firstName: 'given-name', lastName: 'family-name', email: 
 
 export function Checkout({ items, total, customer, setCustomer, onBack, offerNote }) {
   const [touched, setTouched] = useState({})
+  const [termsAccepted, setTermsAccepted] = useState(false)
+  const [immediateAccepted, setImmediateAccepted] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const lock = useRef(false)
   const fields = [['firstName', 'Prénom', 'text'], ['lastName', 'Nom', 'text'], ['email', 'E-mail', 'email'], ['phone', 'Téléphone', 'tel']]
-  const catalogTotal = items.reduce((sum, item) => sum + item.price, 0)
-  const bundled = Math.abs(catalogTotal - total) > 0.009
+  const bundled = Math.abs(items.reduce((sum, item) => sum + item.price, 0) - total) > 0.009
   const valid = (name) => name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer[name].trim()) : name === 'phone' ? customer[name].replace(/\D/g, '').length >= 9 : customer[name].trim().length > 0
   const update = (event) => setCustomer({ ...customer, [event.target.name]: event.target.value })
-  function submit(event) {
-    if (fields.every(([name]) => valid(name))) return
+  const ready = termsAccepted && immediateAccepted && !saving
+  async function submit(event) {
+    if (!fields.every(([name]) => valid(name)) || !termsAccepted || !immediateAccepted) {
+      event.preventDefault()
+      setTouched(Object.fromEntries(fields.map(([name]) => [name, true])))
+      return
+    }
     event.preventDefault()
-    setTouched(Object.fromEntries(fields.map(([name]) => [name, true])))
+    if (lock.current) return
+    lock.current = true
+    setSaving(true)
+    const form = event.currentTarget
+    let consentId = ''
+    try {
+      const controller = new AbortController()
+      const timer = setTimeout(() => controller.abort(), 4000)
+      const response = await fetch('/api/legal/consent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: customer.email,
+          courseIds: items.map(({ id }) => id),
+          termsAccepted: true,
+          immediateSupplyAccepted: true,
+        }),
+        signal: controller.signal,
+      })
+      clearTimeout(timer)
+      if (response.ok) {
+        const data = await response.json()
+        if (typeof data?.id === 'string') consentId = data.id
+      }
+    } catch {
+      consentId = ''
+    }
+    const hidden = form.querySelector('[name="consentId"]')
+    if (hidden) hidden.value = consentId
+    form.submit()
   }
   return (
     <main className="training-store">
@@ -71,6 +109,7 @@ export function Checkout({ items, total, customer, setCustomer, onBack, offerNot
         <div className="training-checkout-layout">
           <form action="/api/checkout" method="get" referrerPolicy="no-referrer" onSubmit={submit}>
             <input type="hidden" name="courseIds" value={items.map(({ id }) => id).join(',')} />
+            <input type="hidden" name="consentId" value="" />
             <p>Étape 2 sur 3</p>
             <h1>Vos informations</h1>
             <span>Nous les utilisons uniquement pour votre commande et vos accès.</span>
@@ -83,14 +122,26 @@ export function Checkout({ items, total, customer, setCustomer, onBack, offerNot
                 </label>
               ))}
             </div>
-            <button className="training-action" type="submit"><Lock size={17} /> Procéder au paiement sécurisé</button>
+            <fieldset className="training-consents">
+              <legend>Avant de payer</legend>
+              <p>{items.map((item) => item.title).join(', ')} · {euro(total)}. Accès immédiat dans l’espace personnel, sans durée fixe tant que la plateforme est exploitée. <Link to="/cgv" target="_blank" rel="noreferrer">Lire les CGV</Link>. TVA non applicable, article 293 B du CGI.</p>
+              <label>
+                <input type="checkbox" name="termsAccepted" required checked={termsAccepted} onChange={(event) => setTermsAccepted(event.target.checked)} />
+                <span>{CONSENT_TEXTS.terms}</span>
+              </label>
+              <label>
+                <input type="checkbox" name="immediateAccepted" required checked={immediateAccepted} onChange={(event) => setImmediateAccepted(event.target.checked)} />
+                <span>{CONSENT_TEXTS.immediate}</span>
+              </label>
+            </fieldset>
+            <button className="training-action" type="submit" disabled={!ready}><Lock size={17} /> Procéder au paiement sécurisé</button>
             <em><Lock size={13} /> Paiement sécurisé avec Stripe</em>
           </form>
           <aside className="training-checkout-summary">
             <p>Votre commande</p>
             {offerNote && <small className="training-offer-note">{offerNote}</small>}
             {items.map((item) => <div key={item.id}><span>{item.title}</span>{!bundled && <strong>{euro(item.price)}</strong>}</div>)}
-            <div className="training-total"><span>Total</span><strong>{bundled && <s>{euro(catalogTotal)}</s>}{euro(total)}</strong></div>
+            <div className="training-total"><span>Total</span><strong>{euro(total)}</strong></div>
           </aside>
         </div>
       </section>

@@ -12,7 +12,7 @@ import TrainingProduct from './pages/Packs/TrainingProduct'
 import PaymentResult from './pages/Packs/PaymentResult'
 import Rejoindre from './pages/Rejoindre/Rejoindre'
 import CalculateurRentabilite from './pages/CalculateurRentabilite/CalculateurRentabilite'
-import Mentions from './pages/Mentions/Mentions'
+import { MentionsLegales, ConditionsVente, ConditionsUtilisation, Confidentialite, Cookies, Retractation } from './pages/Legal/pages'
 import Contact from './pages/Contact/Contact'
 import PrestationsMariage from './pages/Mariage/PrestationsMariage'
 import TrainingLogin from './pages/Plateforme/TrainingLogin'
@@ -69,7 +69,12 @@ function App() {
         path="/calculateur-rentabilite"
         element={HIDDEN_ROUTES.has('/calculateur-rentabilite') ? <Navigate to="/" replace /> : <CalculateurRentabilite />}
       />
-      <Route path="/mentions-legales" element={<Mentions />} />
+      <Route path="/mentions-legales" element={<MentionsLegales />} />
+      <Route path="/cgv" element={<ConditionsVente />} />
+      <Route path="/cgu" element={<ConditionsUtilisation />} />
+      <Route path="/confidentialite" element={<Confidentialite />} />
+      <Route path="/cookies" element={<Cookies />} />
+      <Route path="/retractation" element={<Retractation />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/boutique" element={<Navigate to="/" replace />} />
       <Route path="/prestations-mariage" element={<PrestationsMariage />} />

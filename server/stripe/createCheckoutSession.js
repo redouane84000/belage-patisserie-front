@@ -113,6 +113,9 @@ export default async function handleCheckout(req, res) {
         lastName,
         phone,
         offer: item.offer || '',
+        ...(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(body.consentId || ''))
+          ? { consentId: String(body.consentId) }
+          : {}),
       },
       success_url: `${origin}/formations/succes?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/formations/annule`,

@@ -139,7 +139,7 @@ export default function Home() {
                   <li><Ico name="i-clock" />À votre rythme</li>
                 </ul>
                 <div className="pack-buy">
-                  <p className="pack-price"><strong>{offer.priceLabel}</strong><s>{offer.crossedLabel}</s></p>
+                  <p className="pack-price"><strong>{offer.priceLabel}</strong></p>
                   <Link className="btn btn--champ" to="/formations/pack-complet">
                     Découvrir le pack <Ico name="i-arrow" className="arr" />
                   </Link>
@@ -154,10 +154,8 @@ export default function Home() {
               <div className="mpack-body">
                 <h3>Pack Complet</h3>
                 <p className="sub">Les 3 formations</p>
-                <span className="mbadge">{offer.discountLabel}</span>
                 <hr />
                 <p className="mprice">
-                  <s>{offer.crossedLabel}</s>
                   <strong>{offer.priceLabel}</strong>
                   <Ico name="i-chev" className="chev" />
                 </p>

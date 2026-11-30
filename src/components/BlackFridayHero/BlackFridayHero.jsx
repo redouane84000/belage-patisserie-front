@@ -223,10 +223,7 @@ export default function BlackFridayHero({
                     </p>
                     <p className="bfh-pill"><span className="bfh-pill__ring" aria-hidden="true" />Valeur cumulée&nbsp;: 229&nbsp;€</p>
                     <div className="bfh-price bfh-price--trio bfh-price--gold" data-price="trio">
-                      <span className="bfh-sr">Prix habituel 179 €, prix Black Friday 119 €</span>
-                      <span className="bfh-price__old" aria-hidden="true">
-                        179&nbsp;€<i className="bfh-price__strike" />
-                      </span>
+                      <span className="bfh-sr">Prix : 119 €</span>
                       <span className="bfh-price__new" aria-hidden="true">
                         <span className="bfh-price__halo" />
                         <span className="bfh-price__box">
@@ -236,10 +233,6 @@ export default function BlackFridayHero({
                         </span>
                       </span>
                     </div>
-                    <p className="bfh-brush">
-                      <svg className="bfh-brush__bg" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><use href="#bfh-brush" /></svg>
-                      60&nbsp;€ de réduction supplémentaire
-                    </p>
                   </div>
 
                   <a className="bfh-btn" href={trioHref} onClick={onTrioClick} data-pack="trio">

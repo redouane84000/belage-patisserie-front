@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { ChevronLeft, Check } from 'lucide-react'
 import { COURSE_ASSETS } from '../../content/courseAssets'
-import { euro, selectionQuote } from '../../content/courseMeta'
+import { selectionQuote } from '../../content/courseMeta'
 import './DuoPicker.css'
 
 export default function DuoPicker({ courses, onBack, onContinue }) {
   const [selected, setSelected] = useState([])
   const quote = selected.length === 2 ? selectionQuote(selected) : null
-  const catalog = courses
-    .filter((course) => selected.includes(course.id))
-    .reduce((sum, course) => sum + course.price, 0)
 
   function toggle(id) {
     setSelected((current) => {
@@ -58,7 +55,7 @@ export default function DuoPicker({ courses, onBack, onContinue }) {
           <div className="duo-picker__bar">
             <p>
               {quote
-                ? <>{quote.priceLabel}{catalog > quote.price ? <s>{euro(catalog)}</s> : null}</>
+                ? quote.priceLabel
                 : 'Sélectionnez 2 formations'}
             </p>
             <button type="button" disabled={!quote} onClick={() => onContinue(quote.courseIds)}>

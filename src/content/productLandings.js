@@ -61,7 +61,7 @@ export function productLanding(slug) {
       outcomes: CATALOG_COURSES.map((course) => course.title),
       why: [
         { icon: 'i-books', title: 'Les trois programmes', text: 'Vous recevez l’accès aux trois formations déjà proposées à l’unité.' },
-        { icon: 'i-check', title: 'Un seul paiement', text: `Le pack est à ${pack.priceLabel} au lieu de ${pack.crossedLabel}.` },
+        { icon: 'i-check', title: 'Un seul paiement', text: `Le pack est à ${pack.priceLabel}.` },
         { icon: 'i-clock', title: 'À votre rythme', text: 'Chaque formation reste consultable séparément dans votre espace.' },
       ],
       faq: [

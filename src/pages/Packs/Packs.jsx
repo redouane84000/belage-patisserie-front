@@ -149,8 +149,7 @@ export default function Packs() {
                 <li key={course.id}><Ico name="i-check" />{course.title}</li>
               ))}
             </ul>
-            <span className="badge">{offer.discountLabel}</span>
-            <p className="p2price"><strong>{offer.priceLabel}</strong><s>{offer.crossedLabel}</s></p>
+            <p className="p2price"><strong>{offer.priceLabel}</strong></p>
             <Link className="btn btn--champ" to="/formations/pack-complet">
               Découvrir le pack <Ico name="i-arrow" className="arr" />
             </Link>
@@ -163,10 +162,8 @@ export default function Packs() {
             <div className="mpack-body">
               <h3>Pack Complet</h3>
               <p className="sub">Les 3 formations</p>
-              <span className="mbadge">{offer.discountLabel}</span>
               <hr />
               <p className="mprice">
-                <s>{offer.crossedLabel}</s>
                 <strong>{offer.priceLabel}</strong>
                 <Ico name="i-chev" className="chev" />
               </p>

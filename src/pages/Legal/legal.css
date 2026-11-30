@@ -1,0 +1,123 @@
+.bl .legal-doc {
+  width: min(820px, calc(100% - 40px));
+  margin: 32px auto 72px;
+  color: var(--ink-2);
+}
+
+.bl .legal-doc__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+.bl .legal-doc__nav a {
+  color: var(--bx-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bl .legal-doc__nav a[aria-current='page'] {
+  color: var(--bx-950);
+  font-weight: 700;
+}
+
+.bl .legal-doc h1 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 500;
+  color: var(--bx-800);
+  line-height: 1.1;
+}
+
+.bl .legal-doc__date {
+  margin: 0 0 8px;
+  color: var(--bx-600);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bl .legal-doc h2 {
+  margin: 36px 0 12px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--bx-800);
+}
+
+.bl .legal-doc p,
+.bl .legal-doc li {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.bl .legal-doc ul {
+  margin: 0 0 16px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.bl .legal-doc a {
+  color: var(--bx-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bl .legal-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid var(--bx-200, #eadaca);
+  border-radius: 16px;
+  background: #fffaf6;
+}
+
+.bl .legal-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bl .legal-form input,
+.bl .legal-form select {
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #eadaca;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 500;
+}
+
+.bl .legal-form__check {
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+}
+
+.bl .legal-form button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: #2a2118;
+  color: #fffaf6;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bl .legal-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  .bl .legal-doc {
+    width: min(100% - 32px, 820px);
+    margin-top: 20px;
+  }
+}

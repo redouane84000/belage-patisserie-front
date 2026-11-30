@@ -1380,8 +1380,8 @@ export function mountBlackFridayHero(root, { deadline } = {}) {
     if (trio) {
       const old = trio.querySelector(".bfh-price__old");
       const strike = trio.querySelector(".bfh-price__strike");
-      tl.to(old, up(8), { at: 2.15, dur: 0.5 });
-      tl.to(strike, [{ transform: "rotate(-11deg) scaleX(0)" }, { transform: "rotate(-11deg) scaleX(1)" }], { at: 2.4, dur: 0.45, easing: EASE.inOut });
+      if (old) tl.to(old, up(8), { at: 2.15, dur: 0.5 });
+      if (strike) tl.to(strike, [{ transform: "rotate(-11deg) scaleX(0)" }, { transform: "rotate(-11deg) scaleX(1)" }], { at: 2.4, dur: 0.45, easing: EASE.inOut });
       priceIn(trio, 2.6);
     }
     priceIn(duo, 2.25);

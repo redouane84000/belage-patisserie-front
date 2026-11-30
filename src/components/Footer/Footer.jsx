@@ -5,6 +5,7 @@ import {
   BEL_AGE_WHATSAPP_DISPLAY,
 } from '../../data/resources'
 import { HIDDEN_ROUTES } from '../../config/hiddenRoutes'
+import { LEGAL_LINKS, SELLER } from '../../../server/legal/documents.js'
 import './Footer.css'
 
 function IconInstagram() {
@@ -48,13 +49,6 @@ const NAV_LINKS = [
 ]
 
 const VISIBLE_NAV_LINKS = NAV_LINKS.filter((link) => !HIDDEN_ROUTES.has(link.to))
-
-const LEGAL_LINKS = [
-  { label: 'Mentions légales', to: '/mentions-legales' },
-  { label: 'CGU', to: '/mentions-legales#cgu' },
-  { label: 'Politique de confidentialité', to: '/mentions-legales#confidentialite' },
-  { label: 'Gestion des cookies', to: '/mentions-legales#cookies' },
-]
 
 const SOCIALS = [
   { href: 'https://instagram.com/belage_patisserie', icon: IconInstagram, label: 'Instagram' },
@@ -143,8 +137,8 @@ export default function Footer() {
 
           <div className="site-footer__info">
             <Mail size={14} strokeWidth={2} className="site-footer__info-icon" />
-            <a href="mailto:contact@belage-patisserie.fr" className="site-footer__mailto">
-              contact@belage-patisserie.fr
+            <a href={`mailto:${SELLER.email}`} className="site-footer__mailto">
+              {SELLER.email}
             </a>
           </div>
 
@@ -168,19 +162,15 @@ export default function Footer() {
             Informations légales
           </p>
           <div className="site-footer__legal-text">
-            <p>Bel Âge Pâtisserie</p>
-            <p>Entrepreneur individuel</p>
-            <p>SIREN : 890 061 872</p>
-            <p>SIRET : 890 061 872 00036</p>
-            <p>N° TVA : FR86890061872</p>
-            <p>Dirigeant : Miriam Belhadj</p>
-            <p>Activité : Services des traiteurs</p>
-            <p>Immatriculation : 06/01/2021</p>
-            <p>Siège social : 10 Rue de l&apos;Arménie, 84000 Avignon</p>
+            <p>{SELLER.person}, {SELLER.form.toLowerCase()}</p>
+            <p>Nom commercial : {SELLER.tradeName}</p>
+            <p>Marque : {SELLER.brand}</p>
+            <p>SIREN : {SELLER.siren}</p>
+            <p>SIRET : {SELLER.siret}</p>
+            <p>TVA non applicable, art. 293 B du CGI</p>
+            <p>Activité : {SELLER.ape}</p>
+            <p>Siège : {SELLER.address}</p>
           </div>
-          <p className="site-footer__prototype">
-            * Site en cours de développement — prototype non commercial
-          </p>
         </div>
       </div>
 
@@ -232,8 +222,8 @@ export default function Footer() {
               <p>84000 Avignon, France</p>
             </div>
           </div>
-          <a href="mailto:contact@belage-patisserie.fr" className="site-footer__mailto site-footer__mailto--mob">
-            contact@belage-patisserie.fr
+          <a href={`mailto:${SELLER.email}`} className="site-footer__mailto site-footer__mailto--mob">
+            {SELLER.email}
           </a>
           <a
             href={BEL_AGE_WHATSAPP_URL}
@@ -256,15 +246,11 @@ export default function Footer() {
             ))}
           </ul>
           <div className="site-footer__legal-text site-footer__legal-text--mob">
-            <p>Bel Âge Pâtisserie · EI</p>
-            <p>SIREN 890 061 872 · SIRET 890 061 872 00036</p>
-            <p>N° TVA FR86890061872</p>
-            <p>Dirigeant : Miriam Belhadj</p>
-            <p>Immatriculation : 06/01/2021</p>
+            <p>{SELLER.brand} · {SELLER.tradeName}</p>
+            <p>SIREN {SELLER.siren} · SIRET {SELLER.siret}</p>
+            <p>TVA non applicable, art. 293 B du CGI</p>
+            <p>{SELLER.person}, {SELLER.form.toLowerCase()}</p>
           </div>
-          <p className="site-footer__prototype site-footer__prototype--mob">
-            * Prototype non commercial
-          </p>
         </FooterAccordion>
       </div>
 
@@ -275,9 +261,11 @@ export default function Footer() {
         <p className="site-footer__bottom-links">
           <Link to="/mentions-legales">Mentions légales</Link>
           <span aria-hidden="true">·</span>
-          <Link to="/mentions-legales#cgu">CGU</Link>
+          <Link to="/cgv">CGV</Link>
           <span aria-hidden="true">·</span>
-          <Link to="/contact">Contact</Link>
+          <Link to="/cgu">CGU</Link>
+          <span aria-hidden="true">·</span>
+          <Link to="/retractation">Renoncer au contrat ici</Link>
         </p>
       </div>
     </footer>

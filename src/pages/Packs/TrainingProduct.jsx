@@ -50,8 +50,6 @@ export default function TrainingProduct() {
             </ul>
             <p className="lp-price">
               <strong>{page.priceLabel}</strong>
-              {page.crossedLabel && <s>{page.crossedLabel}</s>}
-              {page.discountLabel && <em>{page.discountLabel}</em>}
             </p>
             <div className="lp-cta">
               <Link className="btn btn--champ" to={page.checkout}>
@@ -173,7 +171,7 @@ export default function TrainingProduct() {
             <p className="lp-eyebrow">{page.eyebrow}</p>
             <h2 id="lp-offer">{page.title}</h2>
             <p>{page.shortDescription || page.lead}</p>
-            <p className="lp-price"><strong>{page.priceLabel}</strong>{page.crossedLabel && <s>{page.crossedLabel}</s>}</p>
+            <p className="lp-price"><strong>{page.priceLabel}</strong></p>
             <Link className="btn btn--champ" to={page.checkout}>
               Acheter maintenant <Ico name="i-arrow" className="arr" />
             </Link>
