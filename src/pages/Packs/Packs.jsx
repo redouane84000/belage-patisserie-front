@@ -155,7 +155,7 @@ export default function Packs() {
             </Link>
           </section>
 
-          <Link className="mpack only-m" to="/packs?acheter=trio" aria-label={`${offer.title}, les 3 formations, ${offer.priceLabel}`}>
+          <Link className="mpack only-m" to="/formations/pack-complet" aria-label={`${offer.title}, les 3 formations, ${offer.priceLabel}`}>
             <figure className="ph">
               <img src={COURSE_ASSETS.pack.mobile} alt="" width="296" height="308" loading="lazy" />
             </figure>
