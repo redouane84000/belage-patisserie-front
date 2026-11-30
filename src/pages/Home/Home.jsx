@@ -6,10 +6,12 @@ import MobileTabBar from '../../components/refonte/MobileTabBar'
 import BlackFridayBanner from '../../components/BlackFridayHero/BlackFridayBanner'
 import SmartphoneVideoShowcase from '../../components/SmartphoneVideoShowcase/SmartphoneVideoShowcase'
 import { COURSE_ASSETS } from '../../content/courseAssets'
-import { CATALOG_COURSES, packOffer } from '../../content/courseMeta'
+import { CATALOG_COURSES, packOffer, selectionQuote } from '../../content/courseMeta'
 import { promoVideos } from '../../content/promoVideos'
 import { UPCOMING_COURSES } from '../../content/upcomingCourses'
 import './home-reels.css'
+
+const SHOWCASE_ORDER = ['flower-cupcake', 'layer-cake', 'wedding-cake']
 
 const CARD_COPY = {
   'layer-cake': 'Apprenez à réaliser un layer cake stable, élégant et gourmand.',
@@ -19,12 +21,102 @@ const CARD_COPY = {
 
 export default function Home() {
   const offer = packOffer()
+  const duo = selectionQuote(['layer-cake', 'flower-cupcake'])
+  const courses = SHOWCASE_ORDER.map((id) => CATALOG_COURSES.find((course) => course.id === id)).filter(Boolean)
   return (
     <div className={`bl page-home${offer.blackFriday ? ' has-bf' : ''}`}>
       <IconSprite />
-      <SiteHeader variant={offer.blackFriday ? 'bar' : 'overlay'} />
+      <SiteHeader variant="bar" />
 
       <main>
+        <section className="reels reels--hero" aria-labelledby="reels-title">
+          <div className="wrap reels-head">
+            <p className="kicker">En vidéo</p>
+            <h1 className="h2" id="reels-title">Nos créations <em>en&nbsp;mouvement</em></h1>
+          </div>
+          <SmartphoneVideoShowcase
+            clips={promoVideos('home')}
+            label="Extraits vidéo : Layer Cake, Flower Cupcake et Wedding Cake"
+            tone="light"
+            eager
+          />
+        </section>
+
+        <section className="home-offers" id="formations" aria-labelledby="sec-title">
+          <div className="wrap">
+            <div className="home-offers__head">
+              <p className="kicker">Nos formations</p>
+              <h2 className="h2" id="sec-title">Des savoir-faire <em>uniques</em></h2>
+            </div>
+
+            <div className="home-offers__grid">
+              {courses.map((course) => {
+                const assets = COURSE_ASSETS[course.id]
+                return (
+                  <Link className="offer-card" data-course={course.id} to={`/formations/${course.slug}`} key={course.id}>
+                    <figure className="ph">
+                      <img src={assets.cardDesktop} alt="" width="721" height="879" loading="lazy" decoding="async" />
+                    </figure>
+                    <span className="offer-card__body">
+                      <span className="offer-card__title">{course.title}</span>
+                      <span className="offer-card__desc">{CARD_COPY[course.id]}</span>
+                      <span className="offer-card__foot">
+                        <span className="offer-card__price">{course.priceLabel}</span>
+                        <span className="offer-card__go">Voir la formation <Ico name="i-arrow" /></span>
+                      </span>
+                    </span>
+                  </Link>
+                )
+              })}
+              {UPCOMING_COURSES.map((course) => (
+                <Link className="offer-card offer-card--soon" to={`/formations/${course.slug}`} key={course.id}>
+                  <figure className="ph">
+                    <img src={course.photo} alt="" width="788" height="1024" loading="lazy" decoding="async" />
+                  </figure>
+                  <span className="offer-card__badge">Nouvelle formation à venir</span>
+                  <span className="offer-card__body">
+                    <span className="offer-card__title">{course.title}</span>
+                    <span className="offer-card__desc">{course.lead}</span>
+                    <span className="offer-card__foot">
+                      <span className="offer-card__go">Découvrir le gâteau <Ico name="i-arrow" /></span>
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="home-offers__packs">
+              {duo && (
+                <Link className="offer-pack" to="/packs?acheter=duo">
+                  <span className="offer-pack__thumbs" aria-hidden="true">
+                    <img src={COURSE_ASSETS['flower-cupcake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                    <img src={COURSE_ASSETS['layer-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="offer-pack__text">
+                    <span className="offer-pack__kicker">Deux formations au choix</span>
+                    <span className="offer-pack__title">{duo.title}</span>
+                    <span className="offer-pack__price">{duo.priceLabel}</span>
+                  </span>
+                  <Ico name="i-arrow" className="offer-pack__go" />
+                </Link>
+              )}
+              <Link className="offer-pack offer-pack--complet" to="/formations/pack-complet">
+                <span className="offer-pack__thumbs" aria-hidden="true">
+                  <img src={COURSE_ASSETS['wedding-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                  <img src={COURSE_ASSETS['flower-cupcake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                  <img src={COURSE_ASSETS['layer-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                </span>
+                <span className="offer-pack__text">
+                  <span className="offer-pack__kicker">Les 3 formations</span>
+                  <span className="offer-pack__title">{offer.title}</span>
+                  <span className="offer-pack__price">{offer.priceLabel}</span>
+                </span>
+                <Ico name="i-arrow" className="offer-pack__go" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <BlackFridayBanner />
         <section className="hero" aria-labelledby="hero-title">
           <figure className="hero-photo">
@@ -56,13 +148,13 @@ export default function Home() {
 
           <div className="hero-in">
             <p className="eyebrow">Formations en <span className="gold">ligne</span></p>
-            <h1 className="h1" id="hero-title">
+            <h2 className="h1" id="hero-title">
               <span className="only-d">
                 <span className="ln"><span className="ivory">Pâtisserie</span></span>
                 <span className="ln"><span className="gold">d’exception</span></span>
               </span>
               <span className="only-m m">Maîtrisez l’art de la pâtisserie créative</span>
-            </h1>
+            </h2>
             <p className="lead">
               <span className="only-d">Apprenez à créer des gâteaux élégants, raffinés et gourmands grâce à des formations complètes, accessibles à votre rythme.</span>
               <span className="only-m">Des formations complètes pour créer des gâteaux élégants, raffinés et gourmands, à votre rythme.</span>
@@ -82,112 +174,6 @@ export default function Home() {
             <path d="M0 96V58C260 74 560 78 860 62S1290 22 1440 30v66z" fill="#F8EFE9" />
             <path d="M700 70C960 58 1180 30 1440 34" fill="none" stroke="rgba(226,190,140,.55)" strokeWidth="1.4" />
           </svg>
-        </section>
-
-        <section className="reels" aria-labelledby="reels-title">
-          <div className="wrap reels-head">
-            <p className="kicker">En vidéo</p>
-            <h2 className="h2" id="reels-title">Nos créations <em>en&nbsp;mouvement</em></h2>
-          </div>
-          <SmartphoneVideoShowcase
-            clips={promoVideos('home')}
-            label="Extraits vidéo : Layer Cake, Flower Cupcake et Wedding Cake"
-            tone="light"
-          />
-          {UPCOMING_COURSES.map((course) => (
-            <Link key={course.id} className="reels-new" to={`/formations/${course.slug}`}>
-              <img src={course.thumb} alt="" width="240" height="300" loading="lazy" decoding="async" />
-              <span className="reels-new__text">
-                <em>Nouveau</em>
-                <strong>La formation {course.title} arrive bientôt</strong>
-                <span>Découvrir le gâteau <Ico name="i-arrow" /></span>
-              </span>
-            </Link>
-          ))}
-        </section>
-
-        <section className="sec" id="formations" aria-labelledby="sec-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div className="reveal">
-                <p className="kicker">Nos formations</p>
-                <h2 className="h2" id="sec-title">Des savoir-faire <em>uniques</em></h2>
-              </div>
-              <p className="sec-aside reveal">3 formations pour développer<br />votre créativité et votre expertise.</p>
-            </div>
-
-            <div className="cards">
-              {CATALOG_COURSES.map((course) => {
-                const assets = COURSE_ASSETS[course.id]
-                return (
-                  <article className="card" data-course={course.id} key={course.id}>
-                    <figure className="ph">
-                      <img src={assets.cardDesktop} alt={assets.alt} width="721" height="879" loading="lazy" decoding="async" />
-                    </figure>
-                    <span className="sheen" aria-hidden="true" />
-                    <div className="card-body">
-                      <h3>{course.title}</h3>
-                      <p className="desc">{CARD_COPY[course.id]}</p>
-                      <ul className="meta">
-                        <li><Ico name="i-clock" className="i-bx" />{course.duration}</li>
-                        <li><Ico name="i-chapters" className="i-gold" />{course.chapterLabel}</li>
-                      </ul>
-                      <div className="card-foot">
-                        <p className="price">{course.priceLabel}</p>
-                        <Link className="btn btn--bx only-d" to={`/formations/${course.slug}`}>
-                          Voir la formation <Ico name="i-arrow" className="arr" />
-                        </Link>
-                        <Link className="round-btn only-m" to={`/formations/${course.slug}`} aria-label={`Voir la formation ${course.title}`}>
-                          <span><Ico name="i-arrow" /></span>
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="pack-zone">
-            <div className="pack only-d">
-              <figure className="ph">
-                <img src={COURSE_ASSETS.pack.banner} alt="Layer cake aux fruits rouges" width="721" height="879" loading="lazy" />
-              </figure>
-              <span className="petal pp" aria-hidden="true" />
-              <figure className="ph decor" aria-hidden="true">
-                <img src={COURSE_ASSETS.pack.decor} alt="" width="332" height="512" loading="lazy" />
-              </figure>
-              <div className="pack-body">
-                <h3>{offer.title}</h3>
-                <p className="pack-desc">Accédez aux 3 formations et maîtrisez toutes les techniques de la pâtisserie moderne.</p>
-                <ul className="meta">
-                  <li><Ico name="i-books" />3 formations</li>
-                  <li><Ico name="i-clock" />À votre rythme</li>
-                </ul>
-                <div className="pack-buy">
-                  <p className="pack-price"><strong>{offer.priceLabel}</strong></p>
-                  <Link className="btn btn--champ" to="/formations/pack-complet">
-                    Découvrir le pack <Ico name="i-arrow" className="arr" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <Link className="mpack only-m" to="/packs?acheter=trio" aria-label={`${offer.title}, les 3 formations, ${offer.priceLabel}`}>
-              <figure className="ph">
-                <img src={COURSE_ASSETS.pack.mobile} alt="" width="296" height="308" loading="lazy" />
-              </figure>
-              <div className="mpack-body">
-                <h3>Pack Complet</h3>
-                <p className="sub">Les 3 formations</p>
-                <hr />
-                <p className="mprice">
-                  <strong>{offer.priceLabel}</strong>
-                  <Ico name="i-chev" className="chev" />
-                </p>
-              </div>
-            </Link>
-          </div>
         </section>
       </main>
 
