@@ -570,7 +570,7 @@
 @media (max-width:767px){
   .ac-shell{display:block;min-height:0;background:#F8EFE9}
   .ac-side{display:none}
-  .ac-main{margin:0;border-radius:0;box-shadow:none;background:#F8EFE9;padding-bottom:30px}
+  .ac-main{margin:0;border-radius:0;box-shadow:none;background:#F8EFE9;overflow:visible;padding-bottom:calc(118px + env(safe-area-inset-bottom))}
   .ac-top,.ac-content{display:none}
   .page-app{background:#F8EFE9}
   .page-app .hdr--bar{position:relative}
