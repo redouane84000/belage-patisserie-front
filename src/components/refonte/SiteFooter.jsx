@@ -60,6 +60,12 @@ export default function SiteFooter() {
               <Link to={link.to}>{link.label}</Link>
             </span>
           ))}
+          <span>
+            <i aria-hidden="true">·</i>
+            <button type="button" className="ftr-cookies" onClick={() => window.dispatchEvent(new Event('belage-cookie-settings'))}>
+              Gérer les cookies
+            </button>
+          </span>
         </nav>
       </div>
     </footer>

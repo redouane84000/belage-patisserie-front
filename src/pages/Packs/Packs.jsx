@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import IconSprite, { Ico } from '../../components/refonte/IconSprite'
 import SiteHeader from '../../components/refonte/SiteHeader'
@@ -10,6 +10,8 @@ import { CATALOG_COURSES, packOffer, selectionQuote } from '../../content/course
 import Navbar from '../../components/Navbar/Navbar'
 import { Checkout } from './PacksSingle'
 import DuoPicker from './DuoPicker'
+import { trackInitiateCheckout, trackViewContent } from '../../analytics/metaPixel'
+import { CONSENT_EVENT } from '../../analytics/cookieConsent'
 
 const ROW_COPY = {
   'layer-cake': {
@@ -24,6 +26,35 @@ const ROW_COPY = {
     desktop: 'Réalisez une pièce montée élégante, stable et prête pour le transport.',
     mobile: 'Préparer une pièce élégante, stable et prête pour le transport.',
   },
+}
+
+function DuoAudience() {
+  useEffect(() => {
+    const send = () => {
+      const quote = selectionQuote(['layer-cake', 'flower-cupcake'])
+      if (!quote) return
+      trackViewContent({
+        contentIds: ['pack-duo'],
+        contentName: 'Pack Duo',
+        contentCategory: 'pack',
+        value: quote.price,
+      })
+    }
+    send()
+    window.addEventListener(CONSENT_EVENT, send)
+    return () => window.removeEventListener(CONSENT_EVENT, send)
+  }, [])
+  return null
+}
+
+function CheckoutAudience({ ids, total }) {
+  useEffect(() => {
+    const send = () => trackInitiateCheckout({ contentIds: ids.split(','), value: total })
+    send()
+    window.addEventListener(CONSENT_EVENT, send)
+    return () => window.removeEventListener(CONSENT_EVENT, send)
+  }, [ids, total])
+  return null
 }
 
 function courseItem(id) {
@@ -52,6 +83,7 @@ export default function Packs() {
     return (
       <div className="packs-page">
         <Navbar />
+        <DuoAudience />
         <DuoPicker
           courses={CATALOG_COURSES}
           onBack={() => navigate('/packs')}
@@ -68,6 +100,7 @@ export default function Packs() {
     return (
       <div className="packs-page">
         <Navbar />
+        <CheckoutAudience ids={quote.courseIds.join(',')} total={quote.price} />
         <Checkout
           items={items}
           total={quote.price}

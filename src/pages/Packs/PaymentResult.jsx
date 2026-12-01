@@ -1,20 +1,60 @@
 import { CheckCircle2, Clock3, XCircle } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { CONSENT_EVENT, hasMarketingConsent } from '../../analytics/cookieConsent'
+import { purchaseEventId, trackPurchase } from '../../analytics/metaPixel'
+
+const CHECKOUT_REF = 'belage-checkout-ref'
+
+function rememberCheckoutRef(sessionId) {
+  const url = new URL(window.location.href)
+  const fromAddress = url.searchParams.get('session_id')
+  if (fromAddress) {
+    try { sessionStorage.setItem(CHECKOUT_REF, fromAddress) } catch { /* ignore */ }
+    url.searchParams.delete('session_id')
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+  }
+  if (sessionId) return sessionId
+  try { return sessionStorage.getItem(CHECKOUT_REF) || '' } catch { return '' }
+}
 
 export default function PaymentResult({ cancelled = false }) {
   const [searchParams] = useSearchParams()
   const [state, setState] = useState(cancelled ? 'cancelled' : 'loading')
-  const sessionId = searchParams.get('session_id')
+  const purchaseRef = useRef(null)
+  const sessionIdRef = useRef(searchParams.get('session_id') || '')
 
   useEffect(() => {
-    if (cancelled) return
+    if (!searchParams.get('session_id')) return
+    const url = new URL(window.location.href)
+    if (!url.searchParams.has('session_id')) return
+    url.searchParams.delete('session_id')
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+  }, [searchParams])
+
+  useEffect(() => {
+    if (cancelled) return undefined
+    const sessionId = rememberCheckoutRef(sessionIdRef.current)
+    sessionIdRef.current = sessionId
     if (!sessionId) {
       setState('unknown')
-      return
+      return undefined
     }
 
     let active = true
+    const report = async () => {
+      const order = purchaseRef.current
+      if (!order || !hasMarketingConsent()) return
+      if (window.location.href.includes('session_id=') || /cs_(test|live)_/.test(window.location.href)) return
+      const eventId = await purchaseEventId(order.sessionId)
+      trackPurchase({
+        eventId,
+        value: Number((order.amountTotal / 100).toFixed(2)),
+        currency: order.currency.toUpperCase(),
+        contentIds: order.contentIds,
+      })
+    }
+
     fetch(`/api/stripe/session?session_id=${encodeURIComponent(sessionId)}`)
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((session) => {
@@ -22,14 +62,28 @@ export default function PaymentResult({ cancelled = false }) {
         if (session.status === 'complete' && session.paymentStatus === 'paid') {
           localStorage.removeItem('belage-training-cart')
           setState('paid')
+          if (Number.isInteger(session.amountTotal) && /^[a-z]{3}$/.test(session.currency || '')) {
+            purchaseRef.current = {
+              sessionId,
+              amountTotal: session.amountTotal,
+              currency: session.currency,
+              contentIds: Array.isArray(session.contentIds) ? session.contentIds : [],
+            }
+            report().catch(() => { /* le pixel ne doit jamais empêcher la confirmation */ })
+          }
         } else {
           setState('pending')
         }
       })
       .catch(() => active && setState('unknown'))
 
-    return () => { active = false }
-  }, [cancelled, sessionId])
+    const onConsent = () => { report().catch(() => { /* ignore */ }) }
+    window.addEventListener(CONSENT_EVENT, onConsent)
+    return () => {
+      active = false
+      window.removeEventListener(CONSENT_EVENT, onConsent)
+    }
+  }, [cancelled])
 
   const content = {
     loading: { icon: Clock3, eyebrow: 'Vérification sécurisée', title: 'Nous vérifions votre paiement.', text: 'Ne fermez pas cette page : Stripe confirme votre transaction.' },

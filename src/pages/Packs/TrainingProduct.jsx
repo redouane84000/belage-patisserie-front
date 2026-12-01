@@ -6,6 +6,8 @@ import SiteFooter from '../../components/refonte/SiteFooter'
 import MobileTabBar from '../../components/refonte/MobileTabBar'
 import SmartphoneVideoShowcase from '../../components/SmartphoneVideoShowcase/SmartphoneVideoShowcase'
 import { productLanding } from '../../content/productLandings'
+import { trackAddToCart, trackViewContent } from '../../analytics/metaPixel'
+import { CONSENT_EVENT } from '../../analytics/cookieConsent'
 import { promoVideos } from '../../content/promoVideos'
 import { BEL_AGE_SOCIAL } from '../../data/resources'
 import ProductPreview from './ProductPreview'
@@ -30,6 +32,22 @@ export default function TrainingProduct() {
     return () => observer.disconnect()
   }, [slug])
 
+  useEffect(() => {
+    const send = () => {
+      const current = productLanding(slug)
+      if (!current || current.price == null) return
+      trackViewContent({
+        contentIds: [current.id || slug],
+        contentName: current.title,
+        contentCategory: current.kind === 'upcoming' ? 'formation-a-venir' : current.kind === 'pack' ? 'pack' : 'formation',
+        value: current.price,
+      })
+    }
+    send()
+    window.addEventListener(CONSENT_EVENT, send)
+    return () => window.removeEventListener(CONSENT_EVENT, send)
+  }, [slug])
+
   if (!page) return <Navigate to="/packs" replace />
 
   const upcoming = page.kind === 'upcoming'
@@ -42,6 +60,7 @@ export default function TrainingProduct() {
     if (page.kind !== 'course') return
     const current = JSON.parse(localStorage.getItem('belage-training-cart') || '[]')
     localStorage.setItem('belage-training-cart', JSON.stringify([...new Set([...current, page.id])]))
+    trackAddToCart({ id: page.id, name: page.title, value: page.price })
     setAdded(true)
   }
 

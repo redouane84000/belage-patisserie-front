@@ -1,5 +1,6 @@
 import Stripe from 'stripe'
 import { stripeSecretKey } from '../../server/stripe/config.js'
+import { commercialConfirmation } from '../../server/stripe/sessionView.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Méthode non autorisée.' })
@@ -13,10 +14,8 @@ export default async function handler(req, res) {
   try {
     const stripe = new Stripe(stripeSecretKey)
     const session = await stripe.checkout.sessions.retrieve(sessionId)
-    return res.status(200).json({
-      status: session.status,
-      paymentStatus: session.payment_status,
-    })
+    res.setHeader('Cache-Control', 'private, no-store')
+    return res.status(200).json(commercialConfirmation(session))
   } catch {
     return res.status(404).json({ error: 'Paiement introuvable.' })
   }

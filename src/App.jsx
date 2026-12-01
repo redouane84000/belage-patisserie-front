@@ -1,6 +1,8 @@
 import { Component } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
+import CookieConsent from './components/CookieConsent/CookieConsent'
+import MetaPixel from './components/MetaPixel/MetaPixel'
 import { HIDDEN_ROUTES } from './config/hiddenRoutes'
 import ScrollToTop from './components/ScrollToTop/ScrollToTop'
 import MobileBelAgeFxShell from './components/MobileBelAgeFx/MobileBelAgeFxShell'
@@ -50,6 +52,8 @@ function App() {
   return (
     <AppErrorBoundary>
       <ScrollToTop />
+      <MetaPixel />
+      <CookieConsent />
       <MobileBelAgeFxShell />
       <Routes>
       <Route path="/" element={<Home />} />
