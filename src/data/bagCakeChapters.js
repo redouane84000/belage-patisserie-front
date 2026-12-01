@@ -1,8 +1,85 @@
 /**
  * Bag Cake — Sac Birkin.
  * Horodatages fournis pour la vidéo Bunny de 5 258 s (1 h 27 min 38 s).
- * Aucune quantité : les dosages restent ceux de la démonstration.
+ * Aucune quantité inventée : les dosages restent ceux de la démonstration.
  */
+const QUANTITIES = 'Les quantités ne figurent pas dans le programme écrit : elles sont celles montrées dans la vidéo.'
+
+const BAG_NOTES = {
+  '01': {
+    ingredients: [],
+    materials: [],
+    tips: ['Repérer le résultat final et l’ordre des étapes avant de passer à la réalisation.'],
+    commonMistakes: [],
+  },
+  '02': {
+    ingredients: ['Cake au chocolat', 'Adaptation de la recette à la vanille, expliquée dans le module', QUANTITIES],
+    materials: [],
+    tips: ['Suivre la texture du cake montrée dans la vidéo.', 'L’adaptation vanille est expliquée dans ce module, sans une seconde recette écrite.'],
+    commonMistakes: [],
+  },
+  '03': {
+    ingredients: [],
+    materials: ['Moule'],
+    tips: ['Démouler, découper les couches, puis conserver le cake avant le montage, comme montré.'],
+    commonMistakes: [],
+  },
+  '04': {
+    ingredients: ['Ganache au chocolat destinée à la couverture', QUANTITIES],
+    materials: [],
+    tips: ['La préparation express et la consistance à obtenir sont montrées dans la vidéo.'],
+    commonMistakes: ['Couvrir le gâteau tant que la ganache n’a pas la consistance montrée dans le module.'],
+  },
+  '05': {
+    ingredients: ['Chantilly mascarpone', 'Chocolat', QUANTITIES],
+    materials: [],
+    tips: ['Maîtriser la texture montrée, puis conserver la chantilly au réfrigérateur avant de l’utiliser.'],
+    commonMistakes: ['Utiliser la chantilly sans le passage au réfrigérateur indiqué dans le module.'],
+  },
+  '06': {
+    ingredients: ['Chantilly mascarpone, pour la garniture'],
+    materials: ['Support'],
+    tips: ['Assembler les couches et construire le volume progressivement, jusqu’à la structure du sac.'],
+    commonMistakes: [],
+  },
+  '07': {
+    ingredients: ['Ganache de couverture'],
+    materials: [],
+    tips: ['Ajuster les dimensions, structurer les angles et les contours, puis lisser avant l’habillage.'],
+    commonMistakes: [],
+  },
+  '08': {
+    ingredients: ['Pâte à sucre'],
+    materials: ['Moule silicone effet écailles'],
+    tips: ['Colorer la pâte, puis la répartir selon les éléments décoratifs du sac.'],
+    commonMistakes: [],
+  },
+  '09': {
+    ingredients: ['Pâte à sucre'],
+    materials: [],
+    tips: ['Imprimer l’effet cuir crocodile, puis soigner les raccords, les plis et les coutures.'],
+    commonMistakes: [],
+  },
+  '10': {
+    ingredients: [],
+    materials: [],
+    tips: ['Réaliser le rabat, les attaches et les passants, puis les positionner comme dans la démonstration.'],
+    commonMistakes: [],
+  },
+  '11': {
+    ingredients: ['Pâte à sucre', 'Finitions dorées'],
+    materials: [],
+    tips: ['Respecter le durcissement de la pâte à sucre montré avant de poser les finitions dorées.'],
+    commonMistakes: ['Laisser des résidus de maïzena : le module montre leur nettoyage.'],
+  },
+  '12': {
+    ingredients: ['Nappage neutre'],
+    materials: [],
+    tips: ['Appliquer l’effet brillant, installer les anses, puis suivre les conseils de manipulation et de personnalisation de la vidéo.'],
+    commonMistakes: [],
+  },
+}
+
 export const BAG_CAKE_CHAPTERS = [
   ['01', 'Introduction et présentation de la formation', 0, 51, 'Découvrir le Bag Cake, le résultat final et les objectifs de la formation.', ['Présentation du Bag Cake.', 'Découverte du résultat final.', 'Présentation des différentes étapes de réalisation.', 'Objectifs de la formation.']],
   ['02', 'Réalisation du cake au chocolat', 51, 558, 'Préparer la pâte, réaliser le cake au chocolat et voir comment adapter la recette à la vanille.', ['Présentation des ingrédients.', 'Préparation de la pâte à gâteau.', 'Réalisation du cake au chocolat.', 'Explications pour adapter la recette à la vanille.', 'Obtention de la texture souhaitée.']],
@@ -23,7 +100,10 @@ export const BAG_CAKE_CHAPTERS = [
   startTime,
   endTime,
   objective,
-  ingredients: [],
+  ingredients: BAG_NOTES[number].ingredients,
+  materials: BAG_NOTES[number].materials,
+  tips: BAG_NOTES[number].tips,
+  commonMistakes: BAG_NOTES[number].commonMistakes,
   steps,
   warning: '',
   takeaway: '',

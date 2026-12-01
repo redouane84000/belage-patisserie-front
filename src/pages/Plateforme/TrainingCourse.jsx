@@ -366,10 +366,11 @@ function BagCakeCourse({ user, course }) {
   const uniqueSteps = chapter.steps?.filter((item) => item && item !== chapter.objective) || []
   const tabs = [
     chapter.objective ? { id: 'obj', label: 'Objectif', content: paneTitle('Objectif', <p>{chapter.objective}</p>) } : null,
-    chapter.ingredients?.length ? { id: 'ing', label: 'Ingrédients', content: paneTitle('Ingrédients / matériel', <ul>{chapter.ingredients.map((item) => <li key={item}>{item}</li>)}</ul>) } : null,
+    chapter.ingredients?.length ? { id: 'ing', label: 'Ingrédients', content: paneTitle('Ingrédients', <ul>{chapter.ingredients.map((item) => <li key={item}>{item}</li>)}</ul>) } : null,
+    chapter.materials?.length ? { id: 'mat', label: 'Matériel', content: paneTitle('Matériel', <ul>{chapter.materials.map((item) => <li key={item}>{item}</li>)}</ul>) } : null,
     uniqueSteps.length ? { id: 'steps', label: 'Étapes', content: paneTitle('Étapes', <ol>{uniqueSteps.map((item) => <li key={item}>{item}</li>)}</ol>) } : null,
-    chapter.takeaway ? { id: 'take', label: 'Conseils', content: paneTitle('À retenir', <p>{chapter.takeaway}</p>) } : null,
-    chapter.warning ? { id: 'warn', label: 'À éviter', content: paneTitle('Point important', <p>{chapter.warning}</p>) } : null,
+    chapter.tips?.length ? { id: 'take', label: 'Conseils', content: paneTitle('Conseils', <ul>{chapter.tips.map((item) => <li key={item}>{item}</li>)}</ul>) } : null,
+    chapter.commonMistakes?.length ? { id: 'warn', label: 'À éviter', content: paneTitle('À éviter', <ul>{chapter.commonMistakes.map((item) => <li key={item}>{item}</li>)}</ul>) } : null,
     chapter.conclusion ? { id: 'end', label: 'Conclusion', content: paneTitle('Conclusion', <p>{chapter.conclusion}</p>) } : null,
   ].filter(Boolean)
   const completedIds = BAG_CAKE_CHAPTERS.filter((item) => progress.completed.includes(bagLessonKey(item.id))).map((item) => item.id)

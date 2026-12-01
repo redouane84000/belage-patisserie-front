@@ -4,7 +4,7 @@ export const TRAINING_PRODUCTS = {
   'layer-cake': { title: 'Formation Layer Cake', unitAmount: 6999 },
   'flower-cupcake': { title: 'Formation Flower Cupcake', unitAmount: 6999 },
   'wedding-cake': { title: 'Formation Wedding Cake', unitAmount: 8999 },
-  'bag-cake': { title: 'Formation Bag Cake', unitAmount: 6999 },
+  'bag-cake': { title: 'Formation Bag Cake', unitAmount: 7900 },
 }
 
 const REGULAR_PACKS = {
@@ -75,7 +75,7 @@ export function checkoutItem(courseIds, at = Date.now()) {
   }
   if (ids.length === 4) {
     return {
-      title: seasonal ? 'Pack Complet Fin d’année' : 'Pack Complet',
+      title: seasonal ? 'Pack Intégral Fin d’année' : 'Pack Intégral',
       unitAmount: CURRENT_COMPLET,
       courseIds: ids,
       offer: seasonal ? 'fin-annee' : null,

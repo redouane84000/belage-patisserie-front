@@ -4,15 +4,15 @@ import { COURSE_ASSETS } from '../../content/courseAssets'
 import { selectionQuote } from '../../content/courseMeta'
 import './DuoPicker.css'
 
-export default function DuoPicker({ courses, onBack, onContinue }) {
+export default function DuoPicker({ courses, limit = 2, title = 'Pack Duo', onBack, onContinue }) {
   const [selected, setSelected] = useState([])
-  const quote = selected.length === 2 ? selectionQuote(selected) : null
+  const quote = selected.length === limit ? selectionQuote(selected) : null
 
   function toggle(id) {
     setSelected((current) => {
       if (current.includes(id)) return current.filter((item) => item !== id)
-      if (current.length < 2) return [...current, id]
-      return [current[1], id]
+      if (current.length < limit) return [...current, id]
+      return [...current.slice(1), id]
     })
   }
 
@@ -28,9 +28,9 @@ export default function DuoPicker({ courses, onBack, onContinue }) {
           <li>Paiement</li>
         </ol>
         <div className="duo-picker__panel">
-          <p>Pack Duo{quote?.blackFriday ? ' · Fin d’année' : ''}</p>
-          <h1>Choisissez vos deux formations</h1>
-          <span>Les deux formations choisies partent ensemble. Vous pouvez en remplacer une d’un seul appui.</span>
+          <p>{title}{quote?.blackFriday ? ' · Fin d’année' : ''}</p>
+          <h1>{limit === 2 ? 'Choisissez vos deux formations' : 'Choisissez vos trois formations'}</h1>
+          <span>{limit === 2 ? 'Les deux formations choisies partent ensemble. Vous pouvez en remplacer une d’un seul appui.' : 'Les trois formations choisies partent ensemble. Vous pouvez en remplacer une d’un seul appui.'}</span>
           <div className="duo-picker__grid">
             {courses.map((course) => {
               const on = selected.includes(course.id)
@@ -56,7 +56,7 @@ export default function DuoPicker({ courses, onBack, onContinue }) {
             <p>
               {quote
                 ? quote.priceLabel
-                : 'Sélectionnez 2 formations'}
+                : `Sélectionnez ${limit} formations`}
             </p>
             <button type="button" disabled={!quote} onClick={() => onContinue(quote.courseIds)}>
               Continuer

@@ -46,7 +46,7 @@ export function packOffer(at = Date.now()) {
   const crossed = CROSSED_CENTS / 100
   const discount = Math.round((1 - item.unitAmount / CROSSED_CENTS) * 100)
   return {
-    title: item.offer ? 'Le Pack Complet Fin d’année' : 'Le Pack Complet',
+    title: item.offer ? 'Le Pack Intégral Fin d’année' : 'Le Pack Intégral',
     ids: item.courseIds,
     price,
     priceLabel: euro(price),

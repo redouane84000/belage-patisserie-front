@@ -1,5 +1,5 @@
 import { TRAINING_PRODUCTS } from '../data/trainingProducts'
-import { CATALOG_COURSES, packOffer, courseMeta, euro } from './courseMeta'
+import { CATALOG_COURSES, packOffer, courseMeta, euro, selectionQuote } from './courseMeta'
 import { COURSE_ASSETS } from './courseAssets'
 import { CREATIONS } from './creations'
 import { UPCOMING_COURSES } from './upcomingCourses'
@@ -106,6 +106,46 @@ const FAQ = {
 }
 
 export function productLanding(slug) {
+  if (slug === 'pack-trio') {
+    const trio = selectionQuote(['layer-cake', 'flower-cupcake', 'wedding-cake'])
+    return {
+      kind: 'pack',
+      id: 'pack-trio',
+      title: trio.title,
+      priceLabel: trio.priceLabel,
+      price: trio.price,
+      checkout: '/packs?acheter=trois',
+      eyebrow: '3 formations au choix',
+      includedHeading: 'Choisissez trois formations',
+      lead: 'Layer Cake, Flower Cupcake, Wedding Cake ou Bag Cake : vous en gardez trois, à 119 €.',
+      duration: '3 formations',
+      chapterLabel: 'Au choix parmi les 4',
+      outcomes: CATALOG_COURSES.map((course) => course.title),
+      why: [
+        { icon: 'i-books', title: 'Trois programmes', text: 'Vous choisissez trois des quatre formations, puis vous les payez ensemble.' },
+        { icon: 'i-check', title: 'Un seul paiement', text: `Le Pack Trio est à ${trio.priceLabel}.` },
+        { icon: 'i-clock', title: 'À votre rythme', text: 'Chaque formation reste consultable séparément dans votre espace.' },
+      ],
+      faq: [
+        { q: 'Que contient le Pack Trio ?', a: 'Trois formations au choix parmi Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake.' },
+        { q: 'Quel est le prix ?', a: `${trio.priceLabel}, quel que soit le trio choisi.` },
+        { q: 'Comment choisir ?', a: 'Le bouton d’achat ouvre la sélection. Le paiement ne commence qu’une fois les trois formations cochées.' },
+      ],
+      photo: COURSE_ASSETS['bag-cake'].product,
+      alt: 'Bag Cake, Wedding Cake et Flower Cupcake',
+      gallery: CATALOG_COURSES.map((course) => ({
+        src: COURSE_ASSETS[course.id].product,
+        alt: COURSE_ASSETS[course.id].alt,
+      })),
+      preview: {
+        title: 'Voici les gâteaux parmi lesquels choisir',
+        items: CATALOG_COURSES.map((course) => coursePreviewItem(course.id, course.title)).filter(Boolean),
+      },
+      creations: packCreations(),
+      courses: CATALOG_COURSES,
+    }
+  }
+
   if (slug === 'pack-complet' || slug === 'pack') {
     const pack = packOffer()
     return {
@@ -117,6 +157,7 @@ export function productLanding(slug) {
       price: pack.price,
       checkout: '/packs?acheter=trio',
       eyebrow: 'Les 4 formations',
+      includedHeading: 'Les quatre formations',
       lead: pack.blackFriday
         ? 'Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake dans une seule commande, au tarif de fin d’année.'
         : 'Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake dans une seule commande, au tarif pack.',

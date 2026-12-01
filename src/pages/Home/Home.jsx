@@ -23,6 +23,7 @@ const CARD_COPY = {
 export default function Home() {
   const offer = packOffer()
   const duo = selectionQuote(['layer-cake', 'flower-cupcake'])
+  const trio = selectionQuote(['layer-cake', 'flower-cupcake', 'wedding-cake'])
   const courses = SHOWCASE_ORDER.map((id) => CATALOG_COURSES.find((course) => course.id === id)).filter(Boolean)
   return (
     <div className={`bl page-home${offer.blackFriday ? ' has-bf' : ''}`}>
@@ -101,6 +102,19 @@ export default function Home() {
                   <Ico name="i-arrow" className="offer-pack__go" />
                 </Link>
               )}
+              <Link className="offer-pack" to="/formations/pack-trio">
+                <span className="offer-pack__thumbs" aria-hidden="true">
+                  <img src={COURSE_ASSETS['bag-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                  <img src={COURSE_ASSETS['wedding-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                  <img src={COURSE_ASSETS['flower-cupcake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
+                </span>
+                <span className="offer-pack__text">
+                  <span className="offer-pack__kicker">Trois formations au choix</span>
+                  <span className="offer-pack__title">{trio.title}</span>
+                  <span className="offer-pack__price">{trio.priceLabel}</span>
+                </span>
+                <Ico name="i-arrow" className="offer-pack__go" />
+              </Link>
               <Link className="offer-pack offer-pack--complet" to="/formations/pack-complet">
                 <span className="offer-pack__thumbs" aria-hidden="true">
                   <img src={COURSE_ASSETS['wedding-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />

@@ -190,7 +190,35 @@ export default function TrainingProduct() {
                         {module.duration && <small>{module.duration}</small>}
                         <Ico name="i-down" />
                       </button>
-                      {expanded && <p>{module.description}</p>}
+                      {expanded && (
+                        <div className="lp-module">
+                          <p>{module.description}</p>
+                          {module.ingredients?.length > 0 && (
+                            <>
+                              <h3>Ingrédients</h3>
+                              <ul>{module.ingredients.map((item) => <li key={item}>{item}</li>)}</ul>
+                            </>
+                          )}
+                          {module.materials?.length > 0 && (
+                            <>
+                              <h3>Matériel</h3>
+                              <ul>{module.materials.map((item) => <li key={item}>{item}</li>)}</ul>
+                            </>
+                          )}
+                          {module.tips?.length > 0 && (
+                            <>
+                              <h3>Conseils</h3>
+                              <ul>{module.tips.map((item) => <li key={item}>{item}</li>)}</ul>
+                            </>
+                          )}
+                          {module.commonMistakes?.length > 0 && (
+                            <>
+                              <h3>À éviter</h3>
+                              <ul>{module.commonMistakes.map((item) => <li key={item}>{item}</li>)}</ul>
+                            </>
+                          )}
+                        </div>
+                      )}
                     </article>
                   )
                 })}
@@ -203,7 +231,7 @@ export default function TrainingProduct() {
           <section className="lp-sec lp-sec--ivory" aria-labelledby="lp-included">
             <div className="lp-wrap">
               <p className="kicker">Inclus</p>
-              <h2 className="h2" id="lp-included">Les quatre formations</h2>
+              <h2 className="h2" id="lp-included">{page.includedHeading || 'Les quatre formations'}</h2>
               <div className="lp-pack-grid">
                 {page.courses.map((course) => (
                   <article key={course.id}>

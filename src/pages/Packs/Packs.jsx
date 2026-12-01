@@ -26,6 +26,10 @@ const ROW_COPY = {
     desktop: 'Réalisez une pièce montée élégante, stable et prête pour le transport.',
     mobile: 'Préparer une pièce élégante, stable et prête pour le transport.',
   },
+  'bag-cake': {
+    desktop: 'Sculptez et habillez un gâteau en forme de sac Birkin, jusqu’à l’effet cuir glossy.',
+    mobile: 'Sac Birkin en gâteau : sculpture, effet croco, anses et finition glossy.',
+  },
 }
 
 function DuoAudience() {
@@ -62,10 +66,10 @@ function courseItem(id) {
   return { id: course.id, title: course.title, price: course.price }
 }
 
-function duoSelection(value) {
+function selectionOf(value, count) {
   const ids = [...new Set(String(value || '').split(','))]
     .filter((id) => CATALOG_COURSES.some((course) => course.id === id))
-  return ids.length === 2 ? ids : null
+  return ids.length === count ? ids : null
 }
 
 export default function Packs() {
@@ -76,25 +80,31 @@ export default function Packs() {
   const buy = params.get('acheter')
   const buyingPack = buy === 'trio'
   const buyingDuo = buy === 'duo'
+  const buyingTrio = buy === 'trois'
   const buyingCourse = CATALOG_COURSES.find((course) => course.id === buy)
-  const duoIds = buyingDuo ? duoSelection(params.get('formations')) : null
+  const duoIds = buyingDuo ? selectionOf(params.get('formations'), 2) : null
+  const trioIds = buyingTrio ? selectionOf(params.get('formations'), 3) : null
+  const picking = (buyingDuo && !duoIds) || (buyingTrio && !trioIds)
 
-  if (buyingDuo && !duoIds) {
+  if (picking) {
+    const limit = buyingTrio ? 3 : 2
     return (
       <div className="packs-page">
         <Navbar />
         <DuoAudience />
         <DuoPicker
           courses={CATALOG_COURSES}
+          limit={limit}
+          title={buyingTrio ? 'Pack Trio' : 'Pack Duo'}
           onBack={() => navigate('/packs')}
-          onContinue={(ids) => navigate(`/packs?acheter=duo&formations=${ids.join(',')}`)}
+          onContinue={(ids) => navigate(`/packs?acheter=${buyingTrio ? 'trois' : 'duo'}&formations=${ids.join(',')}`)}
         />
       </div>
     )
   }
 
-  if (buyingPack || buyingCourse || duoIds) {
-    const ids = duoIds || (buyingPack ? offer.ids : [buyingCourse.id])
+  if (buyingPack || buyingCourse || duoIds || trioIds) {
+    const ids = trioIds || duoIds || (buyingPack ? offer.ids : [buyingCourse.id])
     const quote = selectionQuote(ids)
     const items = quote.courseIds.map(courseItem)
     return (
@@ -107,7 +117,12 @@ export default function Packs() {
           offerNote={quote.blackFriday ? 'Offre de fin d’année, valable jusqu’au 31 décembre 2026.' : undefined}
           customer={customer}
           setCustomer={setCustomer}
-          onBack={() => navigate(duoIds ? '/packs?acheter=duo' : buyingCourse ? `/formations/${buyingCourse.slug}` : '/packs')}
+          onBack={() => navigate(
+            trioIds ? '/packs?acheter=trois'
+              : duoIds ? '/packs?acheter=duo'
+                : buyingCourse ? `/formations/${buyingCourse.slug}`
+                  : '/packs',
+          )}
         />
       </div>
     )
@@ -193,7 +208,7 @@ export default function Packs() {
               <img src={COURSE_ASSETS.pack.mobile} alt="" width="296" height="308" loading="lazy" />
             </figure>
             <div className="mpack-body">
-              <h3>Pack Complet</h3>
+              <h3>Pack Intégral</h3>
               <p className="sub">Les 4 formations</p>
               <hr />
               <p className="mprice">

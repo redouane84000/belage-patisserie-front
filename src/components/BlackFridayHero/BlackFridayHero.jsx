@@ -47,7 +47,7 @@ export default function BlackFridayHero({
       </div>
 
       {/* ---------------- promo marquee ---------------- */}
-      <div className="bfh-marquee" role="note" aria-label="Offres de fin d’année : 2 formations au choix à 99 €, Pack Complet à 159 €, du 1er au 31 décembre 2026">
+      <div className="bfh-marquee" role="note" aria-label="Offres de fin d’année : 2 formations au choix à 99 €, 3 formations au choix à 119 €, Pack Intégral à 159 €, du 1er au 31 décembre 2026">
         <div className="bfh-marquee__track" aria-hidden="true">
           {[0, 1].map((g) => (
             <div className="bfh-marquee__group" key={g}>
@@ -165,7 +165,7 @@ export default function BlackFridayHero({
                       <h3 id="bfh-duo-title" className="bfh-card__title">Pack Duo</h3>
                     </div>
                     <p className="bfh-card__sub">Choisissez vos deux formations préférées</p>
-                    <p className="bfh-pill">Valeur&nbsp;: de 138&nbsp;€ à 158&nbsp;€</p>
+                    <p className="bfh-pill">Valeur&nbsp;: de 139,98&nbsp;€ à 168,99&nbsp;€</p>
                     <div className="bfh-price bfh-price--duo" data-price="duo">
                       <span className="bfh-sr">Prix de fin d’année : 99 €</span>
                       <span className="bfh-price__new" aria-hidden="true">
@@ -179,7 +179,7 @@ export default function BlackFridayHero({
                     </div>
                     <p className="bfh-brush">
                       <svg className="bfh-brush__bg" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><use href="#bfh-brush" /></svg>
-                      Jusqu’à 59&nbsp;€ d’économie
+                      Jusqu’à 69,99&nbsp;€ d’économie
                     </p>
                   </div>
 
@@ -207,7 +207,7 @@ export default function BlackFridayHero({
                   </p>
                   <p className="bfh-seal" data-intro-el="seal">
                     <SealEdge />
-                    <span className="bfh-seal__amount">141&nbsp;€</span>
+                    <span className="bfh-seal__amount">150&nbsp;€</span>
                     <span className="bfh-seal__label">d’économie</span>
                   </p>
 
@@ -220,14 +220,14 @@ export default function BlackFridayHero({
 
                   <div className="bfh-card__body">
                     <div className="bfh-card__head">
-                      <h3 id="bfh-trio-title" className="bfh-card__title">Pack Complet</h3>
+                      <h3 id="bfh-trio-title" className="bfh-card__title">Pack Intégral</h3>
                     </div>
                     <p className="bfh-card__sub">
                       Les 4 formations complètes&nbsp;:
                       <br />
                       <b>Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake</b>
                     </p>
-                    <p className="bfh-pill"><span className="bfh-pill__ring" aria-hidden="true" />Valeur cumulée&nbsp;: 299,96&nbsp;€</p>
+                    <p className="bfh-pill"><span className="bfh-pill__ring" aria-hidden="true" />Valeur cumulée&nbsp;: 308,97&nbsp;€</p>
                     <div className="bfh-price bfh-price--trio bfh-price--gold" data-price="trio">
                       <span className="bfh-sr">Prix : 159 €</span>
                       <span className="bfh-price__new" aria-hidden="true">
@@ -244,7 +244,7 @@ export default function BlackFridayHero({
                   <a className="bfh-btn" href={trioHref} onClick={onTrioClick} data-pack="trio">
                     <span className="bfh-btn__bg" aria-hidden="true" />
                     <span className="bfh-btn__ring" aria-hidden="true" />
-                    <span className="bfh-btn__label">Profiter du Pack Complet</span>
+                    <span className="bfh-btn__label">Profiter du Pack Intégral</span>
                     <ArrowIcon />
                   </a>
                 </div>
@@ -282,7 +282,8 @@ function MarqueeRun() {
     <>
       <span className="bfh-marquee__item"><Star /><b>Fin d’année</b></span>
       <span className="bfh-marquee__item"><Star />2 formations au choix —&nbsp;<b>99&nbsp;€</b></span>
-      <span className="bfh-marquee__item"><Star />Pack Complet —&nbsp;<b>159&nbsp;€</b></span>
+      <span className="bfh-marquee__item"><Star />3 formations au choix —&nbsp;<b>119&nbsp;€</b></span>
+      <span className="bfh-marquee__item"><Star />Pack Intégral —&nbsp;<b>159&nbsp;€</b></span>
       <span className="bfh-marquee__item"><Star />Du 1<sup>er</sup> au 31 décembre</span>
     </>
   );
