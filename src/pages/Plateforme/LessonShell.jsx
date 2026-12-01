@@ -47,7 +47,27 @@ export default function LessonShell({
   function go(index) {
     onSelect(index)
     setOpen(false)
+    document.querySelector('.le-player')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
+
+  const unitHeading = unitLabel === 'module' ? 'Modules' : unitLabel === 'leçon' ? 'Leçons' : 'Chapitres'
+  const moduleButtons = () => chapters.map((chapter, index) => {
+    const done = completedIds.includes(chapter.id)
+    const currentItem = index === activeIndex
+    return (
+      <button
+        type="button"
+        key={chapter.id}
+        className={`le-item${currentItem ? ' is-current' : ''}${done && !currentItem ? ' is-done' : ''}`}
+        aria-current={currentItem ? 'step' : undefined}
+        onClick={() => go(index)}
+      >
+        <span className="num">{done && !currentItem ? '✓' : index + 1}</span>
+        <span>{chapter.title}</span>
+        {chapter.timeLabel && <span className="tm">{chapter.timeLabel}</span>}
+      </button>
+    )
+  })
 
   return (
     <div className="bl page-app page-lesson">
@@ -67,13 +87,13 @@ export default function LessonShell({
         <Link to="/plateforme" aria-label="Retour au tableau de bord"><Ico name="i-back" /></Link>
         <strong>{courseTitle}</strong>
         <button
+          className="le-mods-btn"
           type="button"
-          aria-controls="sommaire"
-          aria-expanded={open}
-          aria-label="Ouvrir le sommaire"
-          onClick={() => setOpen(true)}
+          aria-controls="modules-mobile"
+          onClick={() => document.getElementById('modules-mobile')?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
         >
           <Ico name="i-list" />
+          <span>{unitHeading}</span>
         </button>
       </header>
 
@@ -86,25 +106,7 @@ export default function LessonShell({
               <span>{doneCount} {unitLabel}{doneCount > 1 ? 's' : ''} sur {total} · {percent} %</span>
               <div className="ac-bar" aria-hidden="true"><i style={{ width: `${percent}%` }} /></div>
             </div>
-            <div className="le-list">
-              {chapters.map((chapter, index) => {
-                const done = completedIds.includes(chapter.id)
-                const currentItem = index === activeIndex
-                return (
-                  <button
-                    type="button"
-                    key={chapter.id}
-                    className={`le-item${currentItem ? ' is-current' : ''}${done && !currentItem ? ' is-done' : ''}`}
-                    aria-current={currentItem ? 'step' : undefined}
-                    onClick={() => go(index)}
-                  >
-                    <span className="num">{done && !currentItem ? '✓' : index + 1}</span>
-                    <span>{chapter.title}</span>
-                    {chapter.timeLabel && <span className="tm">{chapter.timeLabel}</span>}
-                  </button>
-                )
-              })}
-            </div>
+            <div className="le-list">{moduleButtons()}</div>
           </aside>
 
           <section className="le-main" aria-live="polite">
@@ -115,6 +117,12 @@ export default function LessonShell({
             <h1 className="le-title">{current.number ? `${current.number} — ` : ''}{current.title}</h1>
             {rangeLabel && <p className="le-range">{rangeLabel}</p>}
             {video}
+
+            <nav className="le-mmods" id="modules-mobile" aria-label={unitHeading}>
+              <p className="le-mmods__title">{unitHeading}</p>
+              <p className="le-mmods__hint">Touchez un {unitLabel} pour avancer la vidéo à cet endroit.</p>
+              <div className="le-mmods__list">{moduleButtons()}</div>
+            </nav>
 
             {tabs.length > 0 && (
               <>
