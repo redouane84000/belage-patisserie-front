@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const FORMATIONS = ['Layer Cake', 'Flower Cupcake', 'Wedding Cake', 'Pack Duo', 'Pack complet', 'Autre formation']
+const FORMATIONS = ['Layer Cake', 'Flower Cupcake', 'Wedding Cake', 'Bag Cake', 'Pack Duo', 'Pack complet', 'Autre formation']
 
 export default function WithdrawalForm() {
   const [sent, setSent] = useState(null)

@@ -494,6 +494,9 @@
 .le-prog{margin-top:12px;font-size:13px;color:#8A7478}
 .le-prog .ac-bar{margin:8px 0 0}
 .le-list{margin-top:18px;display:grid}
+@media (min-width:768px){
+  .le-side.is-pinned{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+}
 .le-item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;text-align:left;padding:22px 16px;border-radius:14px;border-bottom:1px solid #EBDDD5;font-size:20px;line-height:1.35;color:#6E5A5E;transition:background .3s,color .3s}
 .le-item:hover{background:rgba(232,200,196,.25)}
 .le-item .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:600;color:#3A2A2D;border:1.5px solid #E4D2C8;background:#FFF9F5}

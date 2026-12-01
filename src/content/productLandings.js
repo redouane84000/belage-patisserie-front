@@ -23,6 +23,12 @@ const WHY = {
     { icon: 'i-clock', title: '55 min 54 s', text: 'Les 12 modules suivent la vidéo, du premier étage aux finitions Vintage Cake.' },
     { icon: 'i-check', title: 'Finitions de pièce montée', text: 'Lissage, angles, pochage entre étages et recette bonus de la crème BBC.' },
   ],
+  'bag-cake': [
+    { icon: 'i-chapters', title: '12 modules structurés', text: 'Du cake au chocolat jusqu’à l’effet glossy, dans l’ordre de la vidéo.' },
+    { icon: 'i-pro', title: 'Le sac Birkin', text: 'Sculpture, effet cuir crocodile, anses, finitions dorées et brillance.' },
+    { icon: 'i-clock', title: '1 h 27 min 38 s', text: 'Les 12 modules suivent la vidéo, de l’introduction au résultat final.' },
+    { icon: 'i-check', title: 'Un gâteau identifiable', text: 'La formation enseigne le sac rouge à effet croco, avec anses et fermoir.' },
+  ],
 }
 
 /** Photo du gâteau réellement enseigné, affichée en miniature dans le haut de page (agrandissable). */
@@ -39,6 +45,10 @@ const PREVIEW = {
   'wedding-cake': {
     thumb: '/media/products/wedding-cake-thumb.webp',
     alt: 'Pièce montée blanche à trois étages, décor Vintage',
+  },
+  'bag-cake': {
+    thumb: '/media/products/bag-cake-thumb.webp',
+    alt: 'Bag Cake rouge effet croco, avec anses et fermoir doré',
   },
 }
 const PREVIEW_TITLE = 'Voici le gâteau que vous allez réaliser'
@@ -88,6 +98,11 @@ const FAQ = {
     { q: 'Combien de temps dure la vidéo ?', a: '55 minutes et 54 secondes, découpées selon les horodatages de chaque module.' },
     { q: 'Comment consulter les modules ?', a: 'Après le paiement, ouvrez la formation dans la plateforme. Le lecteur se cale sur le module sélectionné.' },
   ],
+  'bag-cake': [
+    { q: 'Que contient la formation Bag Cake ?', a: 'Douze modules, du cake au chocolat jusqu’à l’effet glossy, les anses et les finitions dorées.' },
+    { q: 'Combien de temps dure la vidéo ?', a: '1 heure, 27 minutes et 38 secondes, découpées selon les horodatages de chaque module.' },
+    { q: 'Comment consulter les modules ?', a: 'Après le paiement, ouvrez la formation dans la plateforme. Le lecteur se cale sur le module sélectionné.' },
+  ],
 }
 
 export function productLanding(slug) {
@@ -101,25 +116,25 @@ export function productLanding(slug) {
       discountLabel: pack.discountLabel,
       price: pack.price,
       checkout: '/packs?acheter=trio',
-      eyebrow: 'Les 3 formations',
+      eyebrow: 'Les 4 formations',
       lead: pack.blackFriday
-        ? 'Layer Cake, Flower Cupcake et Wedding Cake dans une seule commande, au tarif Black Friday.'
-        : 'Layer Cake, Flower Cupcake et Wedding Cake dans une seule commande, au tarif pack.',
-      duration: '3 formations',
+        ? 'Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake dans une seule commande, au tarif de fin d’année.'
+        : 'Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake dans une seule commande, au tarif pack.',
+      duration: '4 formations',
       chapterLabel: `${CATALOG_COURSES.reduce((sum, course) => sum + course.chapterCount, 0)} chapitres au total`,
       outcomes: CATALOG_COURSES.map((course) => course.title),
       why: [
-        { icon: 'i-books', title: 'Les trois programmes', text: 'Vous recevez l’accès aux trois formations déjà proposées à l’unité.' },
+        { icon: 'i-books', title: 'Les quatre programmes', text: 'Vous recevez l’accès aux quatre formations déjà proposées à l’unité.' },
         { icon: 'i-check', title: 'Un seul paiement', text: `Le pack est à ${pack.priceLabel}.` },
         { icon: 'i-clock', title: 'À votre rythme', text: 'Chaque formation reste consultable séparément dans votre espace.' },
       ],
       faq: [
-        { q: 'Que contient le pack ?', a: 'Les trois formations en ligne : Layer Cake, Flower Cupcake et Wedding Cake.' },
+        { q: 'Que contient le pack ?', a: 'Les quatre formations en ligne : Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake.' },
         { q: 'Comment se passe le paiement ?', a: 'Le bouton d’achat ouvre le tunnel Stripe déjà utilisé pour les formations à l’unité.' },
         { q: 'Où retrouver les cours ?', a: 'Après validation, ils apparaissent dans votre tableau de bord, formation par formation.' },
       ],
       photo: COURSE_ASSETS['layer-cake'].product,
-      alt: 'Layer cake, Flower Cupcake et Wedding Cake',
+      alt: 'Layer cake, Flower Cupcake, Wedding Cake et Bag Cake',
       gallery: CATALOG_COURSES.map((course) => ({
         src: COURSE_ASSETS[course.id].product,
         alt: COURSE_ASSETS[course.id].alt,

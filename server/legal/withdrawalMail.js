@@ -16,6 +16,7 @@ const COURSE_LABELS = {
   'layer-cake': 'Layer Cake',
   'flower-cupcake': 'Flower Cupcake',
   'wedding-cake': 'Wedding Cake',
+  'bag-cake': 'Bag Cake',
 }
 
 function when(value) {

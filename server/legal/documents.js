@@ -1,5 +1,5 @@
-export const TERMS_VERSION = '2026-11-30-2'
-export const TERMS_UPDATED = '30 novembre 2026'
+export const TERMS_VERSION = '2026-12-01-1'
+export const TERMS_UPDATED = '1er décembre 2026'
 
 export const CONSENT_TEXTS = {
   terms: 'Je reconnais avoir pris connaissance des Conditions Générales de Vente de Bel Âge Pâtisserie et les accepter.',
@@ -76,10 +76,10 @@ export const PAGES = [
       h('vendeur', 'Vendeur'),
       p(SELLER.person, ', ', SELLER.form.toLowerCase(), ', nom commercial ', SELLER.tradeName, ', marque ', SELLER.brand, '. SIRET ', SELLER.siret, '. ', SELLER.address, '. ', mail, '. ', SELLER.phone, '.'),
       h('produits', 'Contenus numériques'),
-      p('Les produits sont des formations vidéo en ligne, vendues à l’unité ou en pack : Layer Cake, Flower Cupcake et Wedding Cake. Ce sont des contenus numériques fournis sans support matériel. Il ne s’agit pas d’une action de formation professionnelle au sens du code du travail.'),
+      p('Les produits sont des formations vidéo en ligne, vendues à l’unité ou en pack : Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake. Ce sont des contenus numériques fournis sans support matériel. Il ne s’agit pas d’une action de formation professionnelle au sens du code du travail.'),
       p('Chaque fiche décrit le sujet, la durée indicative et le nombre de chapitres. L’accès se fait dans l’espace personnel, après confirmation du paiement et ouverture du compte. La cliente a besoin d’une connexion internet et d’un navigateur à jour.'),
       h('prix', 'Prix'),
-      p('TVA non applicable, article 293 B du CGI. Les prix affichés sont donc nets. Au ', TERMS_UPDATED, ', ils sont de 69,99 € pour Layer Cake, 69,99 € pour Flower Cupcake, 89,99 € pour Wedding Cake, 99 € pour deux formations au choix, et 119 € pour les trois formations.'),
+      p('TVA non applicable, article 293 B du CGI. Les prix affichés sont donc nets. Au ', TERMS_UPDATED, ', ils sont de 69,99 € pour Layer Cake, 69,99 € pour Flower Cupcake, 69,99 € pour Bag Cake, 89,99 € pour Wedding Cake, 99 € pour deux formations au choix, et 159 € pour les quatre formations.'),
       p('Le prix dû est celui affiché sur la page de commande au moment de la validation, avant le paiement. Le paiement est exigible à la commande.'),
       h('contrat', 'Commande'),
       p('La commande est passée lorsque la cliente a vérifié sa sélection, renseigné ses coordonnées et confirmé le paiement. Le contrat est formé à la confirmation du paiement. Le vendeur confirme la commande par e-mail, avec l’identité du vendeur, le contenu acheté, le prix payé, la référence et les présentes conditions.'),

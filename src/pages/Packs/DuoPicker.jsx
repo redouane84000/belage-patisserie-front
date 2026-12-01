@@ -28,7 +28,7 @@ export default function DuoPicker({ courses, onBack, onContinue }) {
           <li>Paiement</li>
         </ol>
         <div className="duo-picker__panel">
-          <p>Pack Duo{quote?.blackFriday ? ' · Black Friday' : ''}</p>
+          <p>Pack Duo{quote?.blackFriday ? ' · Fin d’année' : ''}</p>
           <h1>Choisissez vos deux formations</h1>
           <span>Les deux formations choisies partent ensemble. Vous pouvez en remplacer une d’un seul appui.</span>
           <div className="duo-picker__grid">

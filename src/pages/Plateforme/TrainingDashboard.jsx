@@ -38,7 +38,7 @@ function progressFor(course, progress) {
   const lessonCount = meta?.chapterCount || course.lessonCount
   const completed = progress.completed.filter((lessonId) => lessonId.startsWith(`${course.id}:`)).length
   const percent = lessonCount ? Math.round((completed / lessonCount) * 100) : 0
-  const unit = completed > 1 ? meta?.chapterUnit : meta?.chapterUnitOne
+  const unit = (completed > 1 ? meta?.chapterUnit : meta?.chapterUnitOne) || (completed > 1 ? course.chapterUnit : course.chapterUnitOne) || ''
   return { lessonCount, completed, percent, line: `${completed} ${unit} sur ${lessonCount} terminé${completed > 1 ? 's' : ''}` }
 }
 

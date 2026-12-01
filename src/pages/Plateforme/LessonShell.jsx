@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import IconSprite, { Ico } from '../../components/refonte/IconSprite'
 
@@ -16,13 +16,28 @@ export default function LessonShell({
   rangeLabel,
   video,
   tabs,
+  pinSummary = false,
 }) {
   const [tab, setTab] = useState(tabs[0]?.id || 'obj')
   const [open, setOpen] = useState(false)
+  const [tabChapter, setTabChapter] = useState(activeIndex)
+  const summaryRef = useRef(null)
+
+  if (tabChapter !== activeIndex) {
+    setTabChapter(activeIndex)
+    setTab(tabs[0]?.id || 'obj')
+  }
 
   useEffect(() => {
-    setTab(tabs[0]?.id || 'obj')
-  }, [activeIndex])
+    if (!pinSummary) return undefined
+    const side = summaryRef.current
+    const node = side?.querySelector('.le-item.is-current')
+    if (!side || !node) return undefined
+    const hiddenSheet = getComputedStyle(side).transform !== 'none' && !side.classList.contains('is-open')
+    if (hiddenSheet) return undefined
+    node.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    return undefined
+  }, [activeIndex, pinSummary, open])
   const current = chapters[activeIndex]
   const total = chapters.length
   const doneCount = completedIds.length
@@ -64,7 +79,7 @@ export default function LessonShell({
 
       <div className="le-shell">
         <div className="le-panel">
-          <aside className={`le-side${open ? ' is-open' : ''}`} id="sommaire" aria-label="Sommaire du cours">
+          <aside ref={summaryRef} className={`le-side${open ? ' is-open' : ''}${pinSummary ? ' is-pinned' : ''}`} id="sommaire" aria-label="Sommaire du cours">
             <p className="le-kick">Sommaire</p>
             <p className="le-course">{courseTitle}</p>
             <div className="le-prog">

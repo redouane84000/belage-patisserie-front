@@ -11,16 +11,16 @@ import photoCupcake from "./assets/img/bfh-photo-cupcake.webp";
 import photoWeddingCake from "./assets/img/bfh-photo-wedding-cake.webp";
 
 /**
- * Bannière Black Friday — haut de page.
+ * Bannière promotionnelle de fin d’année — haut de page.
  *
  * Aucune dépendance : WebGL natif (soie + particules + titre or), Web Animations API
  * pour la chorégraphie. Toute la logique commerciale reste dans tes handlers :
  * passe tes liens ou tes fonctions existantes via les props ci-dessous.
  */
 export default function BlackFridayHero({
-  deadline = "2026-12-01T00:00:00+01:00",
-  deadlineLabel = "30 novembre à minuit",
-  deadlineDay = "lundi",
+  deadline = "2027-01-01T00:00:00+01:00",
+  deadlineLabel = "31 décembre 2026",
+  deadlineDay = "jeudi",
   duoHref = "#pack-duo",
   trioHref = "#pack-trio",
   onDuoClick,
@@ -47,7 +47,7 @@ export default function BlackFridayHero({
       </div>
 
       {/* ---------------- promo marquee ---------------- */}
-      <div className="bfh-marquee" role="note" aria-label="Black Friday : 2 formations au choix à 99 €, Pack Trio à 119 €, offres limitées">
+      <div className="bfh-marquee" role="note" aria-label="Offres de fin d’année : 2 formations au choix à 99 €, Pack Complet à 159 €, du 1er au 31 décembre 2026">
         <div className="bfh-marquee__track" aria-hidden="true">
           {[0, 1].map((g) => (
             <div className="bfh-marquee__group" key={g}>
@@ -87,7 +87,7 @@ export default function BlackFridayHero({
           </p>
 
           <h2 id="bfh-title" className="bfh-title">
-            <span className="bfh-title__w">Black</span> <span className="bfh-title__w">Friday</span>
+            <span className="bfh-title__w">Fin</span> <span className="bfh-title__w">d’année</span>
             <canvas className="bfh-title__gl" aria-hidden="true" />
           </h2>
 
@@ -104,8 +104,14 @@ export default function BlackFridayHero({
           </div>
 
           <p className="bfh-subtitle" data-intro-el="subtitle">
-            Vos formations de pâtisserie à prix exclusifs&#8239;!
+            Profitez de nos offres exclusives sur toutes nos formations durant le mois de décembre.
           </p>
+
+          <a className="bfh-discover" href="#bfh-offers" data-intro-el="discover">
+            <span className="bfh-discover__bg" aria-hidden="true" />
+            <span className="bfh-discover__label">Découvrir les offres</span>
+            <ArrowIcon />
+          </a>
 
           {/* ---------------- mechanical countdown ---------------- */}
           <div className="bfh-countdown" data-intro-el="countdown" role="timer" aria-labelledby="bfh-cd-label">
@@ -138,7 +144,7 @@ export default function BlackFridayHero({
           </div>
 
           {/* ---------------- offers ---------------- */}
-          <div className="bfh-offers">
+          <div className="bfh-offers" id="bfh-offers">
             {/* Pack Duo — one single offer; the two trainings are picked after the click */}
             <article className="bfh-card bfh-card--duo" aria-labelledby="bfh-duo-title" data-intro-el="card">
               <div className="bfh-card__shadow" aria-hidden="true" />
@@ -161,7 +167,7 @@ export default function BlackFridayHero({
                     <p className="bfh-card__sub">Choisissez vos deux formations préférées</p>
                     <p className="bfh-pill">Valeur&nbsp;: de 138&nbsp;€ à 158&nbsp;€</p>
                     <div className="bfh-price bfh-price--duo" data-price="duo">
-                      <span className="bfh-sr">Prix Black Friday : 99 €</span>
+                      <span className="bfh-sr">Prix de fin d’année : 99 €</span>
                       <span className="bfh-price__new" aria-hidden="true">
                         <span className="bfh-price__halo" />
                         <span className="bfh-price__box">
@@ -201,7 +207,7 @@ export default function BlackFridayHero({
                   </p>
                   <p className="bfh-seal" data-intro-el="seal">
                     <SealEdge />
-                    <span className="bfh-seal__amount">110&nbsp;€</span>
+                    <span className="bfh-seal__amount">141&nbsp;€</span>
                     <span className="bfh-seal__label">d’économie</span>
                   </p>
 
@@ -214,20 +220,20 @@ export default function BlackFridayHero({
 
                   <div className="bfh-card__body">
                     <div className="bfh-card__head">
-                      <h3 id="bfh-trio-title" className="bfh-card__title">Pack Trio</h3>
+                      <h3 id="bfh-trio-title" className="bfh-card__title">Pack Complet</h3>
                     </div>
                     <p className="bfh-card__sub">
-                      Les 3 formations complètes&nbsp;:
+                      Les 4 formations complètes&nbsp;:
                       <br />
-                      <b>Layer Cake, Flower Cupcake et Wedding Cake</b>
+                      <b>Layer Cake, Flower Cupcake, Wedding Cake et Bag Cake</b>
                     </p>
-                    <p className="bfh-pill"><span className="bfh-pill__ring" aria-hidden="true" />Valeur cumulée&nbsp;: 229&nbsp;€</p>
+                    <p className="bfh-pill"><span className="bfh-pill__ring" aria-hidden="true" />Valeur cumulée&nbsp;: 299,96&nbsp;€</p>
                     <div className="bfh-price bfh-price--trio bfh-price--gold" data-price="trio">
-                      <span className="bfh-sr">Prix : 119 €</span>
+                      <span className="bfh-sr">Prix : 159 €</span>
                       <span className="bfh-price__new" aria-hidden="true">
                         <span className="bfh-price__halo" />
                         <span className="bfh-price__box">
-                          <span className="bfh-price__digits"><span className="bfh-d">1</span><span className="bfh-d">1</span><span className="bfh-d">9</span></span>
+                          <span className="bfh-price__digits"><span className="bfh-d">1</span><span className="bfh-d">5</span><span className="bfh-d">9</span></span>
                           <span className="bfh-price__cur">€</span>
                           <span className="bfh-price__shine" />
                         </span>
@@ -238,7 +244,7 @@ export default function BlackFridayHero({
                   <a className="bfh-btn" href={trioHref} onClick={onTrioClick} data-pack="trio">
                     <span className="bfh-btn__bg" aria-hidden="true" />
                     <span className="bfh-btn__ring" aria-hidden="true" />
-                    <span className="bfh-btn__label">Profiter du Pack Trio</span>
+                    <span className="bfh-btn__label">Profiter du Pack Complet</span>
                     <ArrowIcon />
                   </a>
                 </div>
@@ -251,7 +257,7 @@ export default function BlackFridayHero({
             <span className="bfh-upsell__pill">
               <HeartIcon />
               <span>
-                Pour seulement <strong>20&nbsp;€ de plus</strong>, profitez des trois formations&#8239;!
+                Pour <strong>60&nbsp;€ de plus</strong>, profitez des quatre formations&#8239;!
               </span>
             </span>
             <span className="bfh-upsell__rule bfh-upsell__rule--r" aria-hidden="true" />
@@ -274,10 +280,10 @@ export default function BlackFridayHero({
 function MarqueeRun() {
   return (
     <>
-      <span className="bfh-marquee__item"><Star /><b>Black Friday</b></span>
+      <span className="bfh-marquee__item"><Star /><b>Fin d’année</b></span>
       <span className="bfh-marquee__item"><Star />2 formations au choix —&nbsp;<b>99&nbsp;€</b></span>
-      <span className="bfh-marquee__item"><Star />Pack Trio —&nbsp;<b>119&nbsp;€</b></span>
-      <span className="bfh-marquee__item"><Star />Offres limitées</span>
+      <span className="bfh-marquee__item"><Star />Pack Complet —&nbsp;<b>159&nbsp;€</b></span>
+      <span className="bfh-marquee__item"><Star />Du 1<sup>er</sup> au 31 décembre</span>
     </>
   );
 }

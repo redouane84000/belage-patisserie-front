@@ -1,7 +1,7 @@
 import { currentTrainingUser } from '../../server/training/authorization.js'
 import { supabaseAdmin } from '../../server/supabase/admin.js'
 
-const COURSES = new Set(['layer-cake', 'flower-cupcake', 'wedding-cake'])
+const COURSES = new Set(['layer-cake', 'flower-cupcake', 'wedding-cake', 'bag-cake'])
 
 function bodyOf(req) {
   if (typeof req.body === 'object' && req.body) return req.body

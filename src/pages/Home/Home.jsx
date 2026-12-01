@@ -11,12 +11,13 @@ import { promoVideos } from '../../content/promoVideos'
 import { UPCOMING_COURSES } from '../../content/upcomingCourses'
 import './home-reels.css'
 
-const SHOWCASE_ORDER = ['flower-cupcake', 'layer-cake', 'wedding-cake']
+const SHOWCASE_ORDER = ['flower-cupcake', 'layer-cake', 'wedding-cake', 'bag-cake']
 
 const CARD_COPY = {
   'layer-cake': 'Apprenez à réaliser un layer cake stable, élégant et gourmand.',
   'flower-cupcake': 'Maîtrisez l’art du pochage floral et créez des cupcakes spectaculaires.',
   'wedding-cake': 'Réalisez une pièce montée élégante, stable et prête pour le transport.',
+  'bag-cake': 'Sculptez un sac Birkin en gâteau, de l’intérieur jusqu’à l’effet cuir glossy.',
 }
 
 export default function Home() {
@@ -107,7 +108,7 @@ export default function Home() {
                   <img src={COURSE_ASSETS['layer-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
                 </span>
                 <span className="offer-pack__text">
-                  <span className="offer-pack__kicker">Les 3 formations</span>
+                  <span className="offer-pack__kicker">Les 4 formations</span>
                   <span className="offer-pack__title">{offer.title}</span>
                   <span className="offer-pack__price">{offer.priceLabel}</span>
                 </span>
@@ -166,7 +167,7 @@ export default function Home() {
 
           <ul className="feats">
             <li><Ico name="i-pro" /><span>Formations<br />professionnelles</span></li>
-            <li><Ico name="i-books" /><span>3 formations<br />complètes</span></li>
+            <li><Ico name="i-books" /><span>4 formations<br />complètes</span></li>
             <li><Ico name="i-clock" /><span>À votre<br />rythme</span></li>
           </ul>
 

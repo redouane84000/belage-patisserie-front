@@ -1,9 +1,10 @@
-const COURSE_ORDER = ['layer-cake', 'flower-cupcake', 'wedding-cake']
+const COURSE_ORDER = ['layer-cake', 'flower-cupcake', 'wedding-cake', 'bag-cake']
 
 export const TRAINING_PRODUCTS = {
   'layer-cake': { title: 'Formation Layer Cake', unitAmount: 6999 },
   'flower-cupcake': { title: 'Formation Flower Cupcake', unitAmount: 6999 },
   'wedding-cake': { title: 'Formation Wedding Cake', unitAmount: 8999 },
+  'bag-cake': { title: 'Formation Bag Cake', unitAmount: 6999 },
 }
 
 const REGULAR_PACKS = {
@@ -11,13 +12,22 @@ const REGULAR_PACKS = {
   trio: { ids: ['layer-cake', 'flower-cupcake', 'wedding-cake'], title: 'Pack Cake Designer', unitAmount: 17999 },
 }
 
+// Sentinel used by the Stripe webhook to accept sessions opened at the former
+// pack amounts. Never change this value: checkoutItem(ids, OFFER_ENDS_AT) must
+// keep answering those legacy prices.
 export const OFFER_ENDS_AT = Date.parse('2026-12-01T00:00:00+01:00')
+
+// Seasonal promo window shown on the site: 1 Dec 2026 → 31 Dec 2026 inclusive.
+// Ends at midnight Paris time on 1 Jan 2027. Amounts stay CURRENT_DUO / CURRENT_TRIO.
+export const SEASONAL_OFFER_ENDS_AT = Date.parse('2027-01-01T00:00:00+01:00')
+
 const CURRENT_DUO = 9900
 const CURRENT_TRIO = 11900
+const CURRENT_COMPLET = 15900
 
 export function offerActive(at = Date.now()) {
   const time = at instanceof Date ? at.getTime() : Number(at)
-  return Number.isFinite(time) && time < OFFER_ENDS_AT
+  return Number.isFinite(time) && time < SEASONAL_OFFER_ENDS_AT
 }
 
 function legacyPackItem(ids) {
@@ -49,18 +59,26 @@ export function checkoutItem(courseIds, at = Date.now()) {
   const seasonal = offerActive(at)
   if (ids.length === 2) {
     return {
-      title: seasonal ? 'Pack Duo Black Friday' : 'Pack Duo',
+      title: seasonal ? 'Pack Duo Fin d’année' : 'Pack Duo',
       unitAmount: CURRENT_DUO,
       courseIds: ids,
-      offer: seasonal ? 'black-friday' : null,
+      offer: seasonal ? 'fin-annee' : null,
     }
   }
   if (ids.length === 3) {
     return {
-      title: seasonal ? 'Pack Complet Black Friday' : 'Pack Complet',
+      title: seasonal ? 'Pack Trio Fin d’année' : 'Pack Trio',
       unitAmount: CURRENT_TRIO,
       courseIds: ids,
-      offer: seasonal ? 'black-friday' : null,
+      offer: seasonal ? 'fin-annee' : null,
+    }
+  }
+  if (ids.length === 4) {
+    return {
+      title: seasonal ? 'Pack Complet Fin d’année' : 'Pack Complet',
+      unitAmount: CURRENT_COMPLET,
+      courseIds: ids,
+      offer: seasonal ? 'fin-annee' : null,
     }
   }
 

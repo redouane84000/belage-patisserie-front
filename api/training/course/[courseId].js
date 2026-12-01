@@ -1,5 +1,5 @@
 import { currentTrainingUser } from '../../../server/training/authorization.js'
-import { disableAuthCache } from '../../../server/training/security.js'
+import { disableAuthCache, publicUser } from '../../../server/training/security.js'
 import { courseById } from '../../../server/training/courses.js'
 
 export default async function handler(req, res) {
@@ -13,7 +13,7 @@ export default async function handler(req, res) {
     const courseId = Array.isArray(req.query.courseId) ? req.query.courseId[0] : req.query.courseId
     const course = courseById(courseId)
     if (!course) return res.status(404).json({ error: 'Formation introuvable.' })
-    if (user.role !== 'admin' && !user.purchasedCourses.includes(courseId)) {
+    if (!publicUser(user).isAdmin && !user.purchasedCourses.includes(courseId)) {
       return res.status(403).json({ error: 'Accès non autorisé.' })
     }
 

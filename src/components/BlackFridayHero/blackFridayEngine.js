@@ -1,11 +1,11 @@
 /* ==========================================================================
-   BEL'ÂGE — Black Friday hero · motion engine
+   BEL'ÂGE — hero promotionnel de fin d'année · motion engine
    Zero dependency: WebGL 1 (satin + gold dust + metal title) and the native
    Web Animations API for the opening choreography.
    mountBlackFridayHero(root, { deadline }) → destroy()
    ========================================================================== */
 
-const DEFAULT_DEADLINE = "2026-12-01T00:00:00+01:00";
+const DEFAULT_DEADLINE = "2027-01-01T00:00:00+01:00";
 
 const EASE = {
   out: "cubic-bezier(0.16, 1, 0.3, 1)",
@@ -334,7 +334,7 @@ class SilkRenderer {
 }
 
 /* ==================================================================
-   2. "BLACK FRIDAY" in polished gold — bevel from a blurred glyph
+   2. Title in polished gold — bevel from a blurred glyph
       height-field, moving point light, studio reflections, sweep.
    ================================================================== */
 const TITLE_FS = `${PRECISION}
@@ -769,11 +769,11 @@ class FlipCountdown {
       this.srKey = key;
       const pl = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
       this.sr.textContent =
-        ms > 0 ? `Il reste ${pl(p.d, "jour")}, ${pl(p.h, "heure")} et ${pl(p.m, "minute")}.` : "L’offre Black Friday est terminée.";
+        ms > 0 ? `Il reste ${pl(p.d, "jour")}, ${pl(p.h, "heure")} et ${pl(p.m, "minute")}.` : "L’offre de fin d’année est terminée.";
     }
     if (ms <= 0 && !this.root.hasAttribute("data-expired")) {
       this.root.setAttribute("data-expired", "");
-      if (this.label) this.label.textContent = "L’offre Black Friday est terminée";
+      if (this.label) this.label.textContent = "L’offre de fin d’année est terminée";
     }
     return ms;
   }
@@ -1316,6 +1316,7 @@ export function mountBlackFridayHero(root, { deadline } = {}) {
       { at: 1.0, dur: 0.85 },
     );
     tl.to($(".bfh-subtitle"), up(10), { at: 1.15, dur: 0.85 });
+    tl.to($(".bfh-discover"), up(12), { at: 1.28, dur: 0.8 });
 
     // 1.5 — countdown panel, then every flap spins up to the live value
     tl.to(
@@ -1324,7 +1325,7 @@ export function mountBlackFridayHero(root, { deadline } = {}) {
         { opacity: 0, transform: "translate3d(0, 16px, 0) scale(0.97)" },
         { opacity: 1, transform: "none" },
       ],
-      { at: 1.5, dur: 0.75 },
+      { at: 1.55, dur: 0.75 },
     );
     countdown.zero();
     tl.call((instant) => countdown.powerOn(instant), 1.62);

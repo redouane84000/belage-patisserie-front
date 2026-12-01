@@ -55,6 +55,20 @@ export const COURSE_ASSETS = {
     maxDisplayPx: 720,
     sourceSize: '1440×1920',
   },
+  'bag-cake': {
+    card: '/media/products/bag-cake.webp',
+    cardDesktop: '/media/products/bag-cake.webp',
+    row: '/media/products/bag-cake.webp',
+    rowDesktop: '/media/products/bag-cake.webp',
+    product: '/media/products/bag-cake.webp',
+    mobile: '/media/products/bag-cake.webp',
+    alt: 'Bag Cake rouge effet croco, avec anses et fermoir doré',
+    gallery: [
+      { src: '/media/products/bag-cake.webp', alt: 'Bag Cake rouge effet croco, avec anses et fermoir doré' },
+    ],
+    maxDisplayPx: 720,
+    sourceSize: 'photo produit',
+  },
   home: {
     hero: '/assets/formations/mk-hero-desktop.jpg',
     heroMobile: '/assets/formations/mk-hero-mobile-floral.jpg',

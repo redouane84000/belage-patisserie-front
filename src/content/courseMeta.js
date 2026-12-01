@@ -2,12 +2,14 @@ import { TRAINING_PRODUCTS } from '../data/trainingProducts'
 import { LAYER_CAKE_CHAPTERS } from '../data/layerCakeChapters'
 import { FLOWER_CUPCAKE_CHAPTERS } from '../data/flowerCupcakeChapters'
 import { WEDDING_CAKE_CHAPTERS } from '../data/weddingCakeChapters'
+import { BAG_CAKE_CHAPTERS } from '../data/bagCakeChapters'
 import { checkoutItem, TRAINING_PRODUCTS as STRIPE_PRODUCTS } from '../../server/stripe/offers.js'
 
 const CHAPTERS = {
   'layer-cake': { items: LAYER_CAKE_CHAPTERS, unit: 'chapitres', unitOne: 'chapitre' },
   'flower-cupcake': { items: FLOWER_CUPCAKE_CHAPTERS, unit: 'leçons', unitOne: 'leçon' },
   'wedding-cake': { items: WEDDING_CAKE_CHAPTERS, unit: 'modules', unitOne: 'module' },
+  'bag-cake': { items: BAG_CAKE_CHAPTERS, unit: 'modules', unitOne: 'module' },
 }
 
 export const euro = (value) =>
@@ -44,7 +46,7 @@ export function packOffer(at = Date.now()) {
   const crossed = CROSSED_CENTS / 100
   const discount = Math.round((1 - item.unitAmount / CROSSED_CENTS) * 100)
   return {
-    title: 'Le Pack Complet',
+    title: item.offer ? 'Le Pack Complet Fin d’année' : 'Le Pack Complet',
     ids: item.courseIds,
     price,
     priceLabel: euro(price),

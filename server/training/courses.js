@@ -1,4 +1,5 @@
 import { FLOWER_CUPCAKE_CHAPTERS } from '../../src/data/flowerCupcakeChapters.js'
+import { BAG_CAKE_CHAPTERS } from '../../src/data/bagCakeChapters.js'
 
 export const TRAINING_COURSES = [
   {
@@ -43,6 +44,23 @@ export const TRAINING_COURSES = [
     modules: [{ id: 'structure', title: 'Structure & sécurité', lessons: [
       { id: 'supports', title: 'Choisir les supports adaptés', duration: '10 min', description: 'Préparez une structure sûre avant de monter les étages.', materials: ['Semelles', 'Tiges de soutien', 'Niveau'], ingredients: ['Gâteaux refroidis', 'Ganache de couverture'], tips: ['Préparez une marge de sécurité pour le transport.'], commonMistakes: ['Sous-estimer le poids de l’étage supérieur.'] },
     ] }],
+  },
+  {
+    id: 'bag-cake',
+    title: 'Bag Cake',
+    eyebrow: 'Sac Birkin',
+    description: 'Sculpter et habiller un gâteau en forme de sac Birkin.',
+    videoOrientation: 'landscape',
+    modules: [{ id: 'bag-cake-program', title: 'Sac Birkin', lessons: BAG_CAKE_CHAPTERS.map((chapter) => ({
+      id: `module-${chapter.id}`,
+      title: chapter.title,
+      duration: `${chapter.startTime} → ${chapter.endTime}`,
+      description: chapter.objective,
+      materials: [],
+      ingredients: [],
+      tips: chapter.steps,
+      commonMistakes: [],
+    })) }],
   },
 ]
 

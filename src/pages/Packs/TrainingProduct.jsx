@@ -203,7 +203,7 @@ export default function TrainingProduct() {
           <section className="lp-sec lp-sec--ivory" aria-labelledby="lp-included">
             <div className="lp-wrap">
               <p className="kicker">Inclus</p>
-              <h2 className="h2" id="lp-included">Les trois formations</h2>
+              <h2 className="h2" id="lp-included">Les quatre formations</h2>
               <div className="lp-pack-grid">
                 {page.courses.map((course) => (
                   <article key={course.id}>

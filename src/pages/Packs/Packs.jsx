@@ -104,7 +104,7 @@ export default function Packs() {
         <Checkout
           items={items}
           total={quote.price}
-          offerNote={quote.blackFriday ? 'Offre Black Friday, valable jusqu’au 30 novembre à minuit.' : undefined}
+          offerNote={quote.blackFriday ? 'Offre de fin d’année, valable jusqu’au 31 décembre 2026.' : undefined}
           customer={customer}
           setCustomer={setCustomer}
           onBack={() => navigate(duoIds ? '/packs?acheter=duo' : buyingCourse ? `/formations/${buyingCourse.slug}` : '/packs')}
@@ -188,13 +188,13 @@ export default function Packs() {
             </Link>
           </section>
 
-          <Link className="mpack only-m" to="/formations/pack-complet" aria-label={`${offer.title}, les 3 formations, ${offer.priceLabel}`}>
+          <Link className="mpack only-m" to="/formations/pack-complet" aria-label={`${offer.title}, les 4 formations, ${offer.priceLabel}`}>
             <figure className="ph">
               <img src={COURSE_ASSETS.pack.mobile} alt="" width="296" height="308" loading="lazy" />
             </figure>
             <div className="mpack-body">
               <h3>Pack Complet</h3>
-              <p className="sub">Les 3 formations</p>
+              <p className="sub">Les 4 formations</p>
               <hr />
               <p className="mprice">
                 <strong>{offer.priceLabel}</strong>
