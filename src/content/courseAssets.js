@@ -16,6 +16,7 @@ export const COURSE_ASSETS = {
     rowDesktop: '/training/products/layer-cake.jpeg',
     product: '/training/products/layer-cake.jpeg',
     mobile: '/training/products/layer-cake.jpeg',
+    thumb: '/media/products/layer-cake-thumb.webp',
     alt: 'Layer cake aux fruits rouges',
     gallery: [
       { src: '/training/products/layer-cake.jpeg', alt: 'Layer cake aux fruits rouges, rendu final' },
@@ -32,6 +33,7 @@ export const COURSE_ASSETS = {
     rowDesktop: '/training/products/flower-cupcake.jpeg',
     product: '/training/products/flower-cupcake.jpeg',
     mobile: '/training/products/flower-cupcake.jpeg',
+    thumb: '/media/products/flower-cupcake-thumb.webp',
     alt: 'Bouquet de cupcakes floraux',
     gallery: [
       { src: '/training/products/flower-cupcake.jpeg', alt: 'Bouquet de cupcakes floraux, roses et pivoines en crème' },
@@ -47,6 +49,7 @@ export const COURSE_ASSETS = {
     rowDesktop: '/training/products/wedding-cake.jpeg',
     product: '/training/products/wedding-cake.jpeg',
     mobile: '/training/products/wedding-cake.jpeg',
+    thumb: '/media/products/wedding-cake-thumb.webp',
     alt: 'Wedding cake blanc décoré de roses',
     gallery: [
       { src: '/training/products/wedding-cake.jpeg', alt: 'Pièce montée blanche décorée de roses' },
@@ -62,6 +65,7 @@ export const COURSE_ASSETS = {
     rowDesktop: '/media/products/bag-cake.webp',
     product: '/media/products/bag-cake.webp',
     mobile: '/media/products/bag-cake.webp',
+    thumb: '/media/products/bag-cake-thumb.webp',
     alt: 'Bag Cake rouge effet croco, avec anses et fermoir doré',
     gallery: [
       { src: '/media/products/bag-cake.webp', alt: 'Bag Cake rouge effet croco, avec anses et fermoir doré' },

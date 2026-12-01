@@ -4,9 +4,11 @@ import IconSprite, { Ico } from '../../components/refonte/IconSprite'
 import SiteHeader from '../../components/refonte/SiteHeader'
 import SiteFooter from '../../components/refonte/SiteFooter'
 import MobileTabBar from '../../components/refonte/MobileTabBar'
-import BlackFridayBanner from '../../components/BlackFridayHero/BlackFridayBanner'
+import SmartphoneVideoShowcase from '../../components/SmartphoneVideoShowcase/SmartphoneVideoShowcase'
+import PackOffers, { YearEndNote } from '../../components/PackOffers/PackOffers'
 import { COURSE_ASSETS } from '../../content/courseAssets'
 import { CATALOG_COURSES, packOffer, selectionQuote } from '../../content/courseMeta'
+import { promoVideos } from '../../content/promoVideos'
 import Navbar from '../../components/Navbar/Navbar'
 import { Checkout } from './PacksSingle'
 import DuoPicker from './DuoPicker'
@@ -129,11 +131,10 @@ export default function Packs() {
   }
 
   return (
-    <div className={`bl page-f${offer.blackFriday ? ' has-bf' : ''}`}>
+    <div className="bl page-f">
       <IconSprite />
       <SiteHeader variant="bar" />
 
-      <BlackFridayBanner />
       <main className="f-main">
         <figure className="silk-tr only-d" aria-hidden="true">
           <img src={COURSE_ASSETS.decor.silk} alt="" width="412" height="416" />
@@ -144,6 +145,12 @@ export default function Packs() {
           </nav>
           <h1 className="f-title">Nos formations</h1>
           <p className="f-sub">Des formations complètes pour développer votre talent <br className="only-d" />et créer des pâtisseries d’exception.</p>
+
+          <SmartphoneVideoShowcase
+            clips={promoVideos('home')}
+            label="Extraits vidéo : Layer Cake, Flower Cupcake et Wedding Cake"
+            tone="light"
+          />
 
           <div className="rows">
             {CATALOG_COURSES.map((course) => {
@@ -179,44 +186,8 @@ export default function Packs() {
             })}
           </div>
 
-          <section className="pack2 only-d" aria-labelledby="pack-title">
-            <h3 id="pack-title">{offer.title}</h3>
-            <span className="rule" aria-hidden="true" />
-            <figure className="tile t1 ph">
-              <img src={COURSE_ASSETS.pack.tiles[0]} alt="Layer cake" width="721" height="879" loading="lazy" />
-            </figure>
-            <span className="petal" aria-hidden="true" />
-            <figure className="tile t2 ph">
-              <img src={COURSE_ASSETS.pack.tiles[1]} alt="Wedding cake" width="1440" height="1920" loading="lazy" />
-            </figure>
-            <figure className="tile t3 ph">
-              <img src={COURSE_ASSETS.pack.tiles[2]} alt="Bouquet de cupcakes floraux" width="1320" height="1531" loading="lazy" />
-            </figure>
-            <ul className="list">
-              {CATALOG_COURSES.map((course) => (
-                <li key={course.id}><Ico name="i-check" />{course.title}</li>
-              ))}
-            </ul>
-            <p className="p2price"><strong>{offer.priceLabel}</strong></p>
-            <Link className="btn btn--champ" to="/formations/pack-complet">
-              Découvrir le pack <Ico name="i-arrow" className="arr" />
-            </Link>
-          </section>
-
-          <Link className="mpack only-m" to="/formations/pack-complet" aria-label={`${offer.title}, les 4 formations, ${offer.priceLabel}`}>
-            <figure className="ph">
-              <img src={COURSE_ASSETS.pack.mobile} alt="" width="296" height="308" loading="lazy" />
-            </figure>
-            <div className="mpack-body">
-              <h3>Pack Intégral</h3>
-              <p className="sub">Les 4 formations</p>
-              <hr />
-              <p className="mprice">
-                <strong>{offer.priceLabel}</strong>
-                <Ico name="i-chev" className="chev" />
-              </p>
-            </div>
-          </Link>
+          <YearEndNote />
+          <PackOffers />
         </div>
         <figure className="roses-bl only-d" aria-hidden="true">
           <img src={COURSE_ASSETS.decor.roses} alt="" width="408" height="288" loading="lazy" />

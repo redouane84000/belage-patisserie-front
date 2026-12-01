@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Check } from 'lucide-react'
 import IconSprite, { Ico } from '../../components/refonte/IconSprite'
 import SiteHeader from '../../components/refonte/SiteHeader'
 import SiteFooter from '../../components/refonte/SiteFooter'
@@ -9,14 +10,77 @@ import { productLanding } from '../../content/productLandings'
 import { trackAddToCart, trackViewContent } from '../../analytics/metaPixel'
 import { CONSENT_EVENT } from '../../analytics/cookieConsent'
 import { promoVideos } from '../../content/promoVideos'
+import { COURSE_ASSETS } from '../../content/courseAssets'
 import { BEL_AGE_SOCIAL } from '../../data/resources'
 import ProductPreview from './ProductPreview'
 import CreationsGallery from './CreationsGallery'
 import './product-landing.css'
+import './DuoPicker.css'
+
+function trioCount(count) {
+  return count === 1 ? '1/3 formation sélectionnée' : `${count}/3 formations sélectionnées`
+}
+
+function TrioPick({ courses, selected, onToggle, ready, checkout, priceLabel }) {
+  const navigate = useNavigate()
+  return (
+    <div className="lp-trio-pick">
+      <p className="lp-trio-pick__title">
+        <span className="only-d">Voici les gâteaux parmi lesquels vous allez choisir</span>
+        <span className="only-m">Choisissez vos 3 formations parmi les 4 disponibles.</span>
+      </p>
+      <p className="lp-trio-pick__count" aria-live="polite">{trioCount(selected.length)}</p>
+      <div className="duo-picker__grid">
+        {courses.map((course) => {
+          const on = selected.includes(course.id)
+          return (
+            <button
+              key={course.id}
+              type="button"
+              className={on ? 'is-selected' : ''}
+              aria-pressed={on}
+              onClick={() => onToggle(course.id)}
+            >
+              <span className="duo-picker__photo">
+                <img src={COURSE_ASSETS[course.id].product} alt="" />
+                {on && <i aria-hidden="true"><Check size={16} /></i>}
+              </span>
+              <strong>{course.title}</strong>
+              <em>{course.priceLabel}</em>
+            </button>
+          )
+        })}
+      </div>
+      <div className="duo-picker__bar">
+        <p>{ready ? priceLabel : trioCount(selected.length)}</p>
+        <button type="button" disabled={!ready} onClick={() => ready && navigate(checkout)}>
+          Passer à la commande
+        </button>
+      </div>
+    </div>
+  )
+}
 
 export default function TrainingProduct() {
   const { slug } = useParams()
+  const navigate = useNavigate()
   const page = productLanding(slug)
+  const choosing = page?.id === 'pack-trio'
+  const [pick, setPick] = useState({ slug: '', ids: [] })
+  const selected = pick.slug === slug ? pick.ids : []
+  function toggleCourse(id) {
+    setPick((current) => {
+      const base = current.slug === slug ? current.ids : []
+      const ids = base.includes(id)
+        ? base.filter((item) => item !== id)
+        : base.length >= 3
+          ? base
+          : [...base, id]
+      return { slug, ids }
+    })
+  }
+  const trioReady = selected.length === 3
+  const trioCheckout = trioReady ? `/packs?acheter=trois&formations=${selected.join(',')}` : ''
   const [open, setOpen] = useState(0)
   const [added, setAdded] = useState(false)
   const [ctaPassed, setCtaPassed] = useState(false)
@@ -51,7 +115,7 @@ export default function TrainingProduct() {
   if (!page) return <Navigate to="/packs" replace />
 
   const upcoming = page.kind === 'upcoming'
-  const clips = promoVideos(page.kind === 'pack' ? 'pack-complet' : page.slug)
+  const clips = page.kind === 'course' ? promoVideos(page.slug) : null
   const taughtShots = page.kind === 'course' && page.gallery?.length
     ? page.gallery.slice(0, 1)
     : page.gallery
@@ -111,9 +175,15 @@ export default function TrainingProduct() {
                 </>
               ) : (
                 <>
-                  <Link className="btn btn--champ" to={page.checkout}>
-                    Acheter la formation <Ico name="i-arrow" className="arr" />
-                  </Link>
+                  {choosing ? (
+                    <button className="btn btn--champ" type="button" disabled={!trioReady} onClick={() => navigate(trioCheckout)}>
+                      Passer à la commande <Ico name="i-arrow" className="arr" />
+                    </button>
+                  ) : (
+                    <Link className="btn btn--champ" to={page.checkout}>
+                      Acheter la formation <Ico name="i-arrow" className="arr" />
+                    </Link>
+                  )}
                   {page.kind === 'course' && (
                     <button className="btn btn--login" type="button" onClick={addToCart}>
                       {added ? 'Ajouté au panier' : 'Ajouter au panier'}
@@ -127,7 +197,7 @@ export default function TrainingProduct() {
                 ? 'Pas encore en vente : l’achat ouvrira quand les vidéos du cours seront en ligne.'
                 : 'Paiement sécurisé avec Stripe · Accès dans votre espace après validation'}
             </p>
-            {page.preview && <ProductPreview key={slug} {...page.preview} />}
+            {page.preview && !choosing && <ProductPreview key={slug} {...page.preview} />}
           </div>
           {clips ? (
             <SmartphoneVideoShowcase
@@ -137,6 +207,27 @@ export default function TrainingProduct() {
               label={`Extraits vidéo : ${page.title}`}
               eager
             />
+          ) : choosing ? (
+            <TrioPick
+              courses={page.courses}
+              selected={selected}
+              onToggle={toggleCourse}
+              ready={trioReady}
+              checkout={trioCheckout}
+              priceLabel={page.priceLabel}
+            />
+          ) : page.kind === 'pack' ? (
+            <ul className="lp-hero__minis">
+              {page.courses.map((course) => (
+                <li key={course.id}>
+                  <img src={COURSE_ASSETS[course.id].cardDesktop} alt="" width="160" height="200" />
+                  <span>
+                    <strong>{course.title}</strong>
+                    <em>{page.id === 'pack-trio' ? 'Au choix' : 'Incluse'}</em>
+                  </span>
+                </li>
+              ))}
+            </ul>
           ) : (
             <figure className="lp-hero__photo ph">
               <img src={page.photo || page.gallery[0]?.src} alt={page.alt || page.gallery[0]?.alt || page.title} width="1440" height="1920" />
@@ -235,6 +326,7 @@ export default function TrainingProduct() {
               <div className="lp-pack-grid">
                 {page.courses.map((course) => (
                   <article key={course.id}>
+                    <img src={COURSE_ASSETS[course.id].product} alt="" width="320" height="180" />
                     <h3>{course.title}</h3>
                     <p>{course.shortDescription}</p>
                     <ul>
@@ -257,13 +349,24 @@ export default function TrainingProduct() {
               <h2 className="h2" id="lp-gallery">
                 {upcoming ? 'Le gâteau que vous apprendrez à réaliser' : 'Le rendu enseigné'}
               </h2>
-              <div className={`lp-gallery lp-gallery--${taughtShots.length}`}>
-                {taughtShots.map((item) => (
-                  <figure className="ph" key={item.src}>
-                    <img src={item.src} alt={item.alt} loading="lazy" />
-                  </figure>
-                ))}
-              </div>
+              {page.kind === 'pack' ? (
+                <div className={`pack-taught-results-grid pack-taught-results-grid--${taughtShots.length}`}>
+                  {taughtShots.map((item) => (
+                    <figure className="pack-taught-results-thumbnail" key={item.src}>
+                      <img src={item.src} alt={item.alt} width="240" height="135" loading="lazy" decoding="async" />
+                      {item.label && <figcaption>{item.label}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              ) : (
+                <div className={`lp-gallery lp-gallery--${taughtShots.length}`}>
+                  {taughtShots.map((item) => (
+                    <figure className="ph" key={item.src}>
+                      <img src={item.src} alt={item.alt} loading="lazy" />
+                    </figure>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
         )}
@@ -304,6 +407,10 @@ export default function TrainingProduct() {
               <Link className="btn btn--champ" to="/packs">
                 Voir les formations <Ico name="i-arrow" className="arr" />
               </Link>
+            ) : choosing ? (
+              <button className="btn btn--champ" type="button" disabled={!trioReady} onClick={() => navigate(trioCheckout)}>
+                Passer à la commande <Ico name="i-arrow" className="arr" />
+              </button>
             ) : (
               <Link className="btn btn--champ" to={page.checkout}>
                 Acheter maintenant <Ico name="i-arrow" className="arr" />
@@ -332,14 +439,26 @@ export default function TrainingProduct() {
         <>
           <div className="lp-sticky only-d">
             <span>{page.title} · {page.priceLabel}</span>
-            <Link className="btn btn--bx" to={page.checkout}>Acheter</Link>
+            {choosing ? (
+              <button className="btn btn--bx" type="button" disabled={!trioReady} onClick={() => navigate(trioCheckout)}>
+                {trioReady ? 'Commander' : trioCount(selected.length)}
+              </button>
+            ) : (
+              <Link className="btn btn--bx" to={page.checkout}>Acheter</Link>
+            )}
           </div>
           <div className={`lp-buybar only-m${ctaPassed ? ' is-shown' : ''}`} inert={!ctaPassed}>
             <p>
               <strong>{page.priceLabel}</strong>
-              <span>{page.title}</span>
+              <span>{choosing ? trioCount(selected.length) : page.title}</span>
             </p>
-            <Link className="btn btn--champ" to={page.checkout}>Acheter</Link>
+            {choosing ? (
+              <button className="btn btn--champ" type="button" disabled={!trioReady} onClick={() => navigate(trioCheckout)}>
+                Commander
+              </button>
+            ) : (
+              <Link className="btn btn--champ" to={page.checkout}>Acheter</Link>
+            )}
           </div>
         </>
       )}
