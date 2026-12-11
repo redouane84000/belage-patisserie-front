@@ -133,9 +133,10 @@ export function productLanding(slug) {
       ],
       photo: COURSE_ASSETS['bag-cake'].product,
       alt: 'Bag Cake, Wedding Cake et Flower Cupcake',
-      gallery: CATALOG_COURSES.map((course) => ({
-        src: COURSE_ASSETS[course.id].product,
-        alt: COURSE_ASSETS[course.id].alt,
+      gallery: ['layer-cake', 'flower-cupcake', 'wedding-cake'].map((id) => ({
+        src: COURSE_ASSETS[id].product,
+        alt: COURSE_ASSETS[id].alt,
+        label: CATALOG_COURSES.find((course) => course.id === id).title,
       })),
       preview: {
         title: 'Voici les gâteaux parmi lesquels choisir',
@@ -179,6 +180,7 @@ export function productLanding(slug) {
       gallery: CATALOG_COURSES.map((course) => ({
         src: COURSE_ASSETS[course.id].product,
         alt: COURSE_ASSETS[course.id].alt,
+        label: course.title,
       })),
       preview: {
         title: 'Voici les gâteaux que vous allez réaliser',

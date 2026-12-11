@@ -3,10 +3,10 @@ import IconSprite, { Ico } from '../../components/refonte/IconSprite'
 import SiteHeader from '../../components/refonte/SiteHeader'
 import SiteFooter from '../../components/refonte/SiteFooter'
 import MobileTabBar from '../../components/refonte/MobileTabBar'
-import BlackFridayBanner from '../../components/BlackFridayHero/BlackFridayBanner'
 import SmartphoneVideoShowcase from '../../components/SmartphoneVideoShowcase/SmartphoneVideoShowcase'
+import PackOffers, { YearEndNote } from '../../components/PackOffers/PackOffers'
 import { COURSE_ASSETS } from '../../content/courseAssets'
-import { CATALOG_COURSES, packOffer, selectionQuote } from '../../content/courseMeta'
+import { CATALOG_COURSES } from '../../content/courseMeta'
 import { promoVideos } from '../../content/promoVideos'
 import { UPCOMING_COURSES } from '../../content/upcomingCourses'
 import './home-reels.css'
@@ -21,12 +21,9 @@ const CARD_COPY = {
 }
 
 export default function Home() {
-  const offer = packOffer()
-  const duo = selectionQuote(['layer-cake', 'flower-cupcake'])
-  const trio = selectionQuote(['layer-cake', 'flower-cupcake', 'wedding-cake'])
   const courses = SHOWCASE_ORDER.map((id) => CATALOG_COURSES.find((course) => course.id === id)).filter(Boolean)
   return (
-    <div className={`bl page-home${offer.blackFriday ? ' has-bf' : ''}`}>
+    <div className="bl page-home">
       <IconSprite />
       <SiteHeader variant="bar" />
 
@@ -87,52 +84,11 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="home-offers__packs">
-              {duo && (
-                <Link className="offer-pack" to="/packs?acheter=duo">
-                  <span className="offer-pack__thumbs" aria-hidden="true">
-                    <img src={COURSE_ASSETS['flower-cupcake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                    <img src={COURSE_ASSETS['layer-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="offer-pack__text">
-                    <span className="offer-pack__kicker">Deux formations au choix</span>
-                    <span className="offer-pack__title">{duo.title}</span>
-                    <span className="offer-pack__price">{duo.priceLabel}</span>
-                  </span>
-                  <Ico name="i-arrow" className="offer-pack__go" />
-                </Link>
-              )}
-              <Link className="offer-pack" to="/formations/pack-trio">
-                <span className="offer-pack__thumbs" aria-hidden="true">
-                  <img src={COURSE_ASSETS['bag-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                  <img src={COURSE_ASSETS['wedding-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                  <img src={COURSE_ASSETS['flower-cupcake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                </span>
-                <span className="offer-pack__text">
-                  <span className="offer-pack__kicker">Trois formations au choix</span>
-                  <span className="offer-pack__title">{trio.title}</span>
-                  <span className="offer-pack__price">{trio.priceLabel}</span>
-                </span>
-                <Ico name="i-arrow" className="offer-pack__go" />
-              </Link>
-              <Link className="offer-pack offer-pack--complet" to="/formations/pack-complet">
-                <span className="offer-pack__thumbs" aria-hidden="true">
-                  <img src={COURSE_ASSETS['wedding-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                  <img src={COURSE_ASSETS['flower-cupcake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                  <img src={COURSE_ASSETS['layer-cake'].cardDesktop} alt="" width="240" height="300" loading="lazy" decoding="async" />
-                </span>
-                <span className="offer-pack__text">
-                  <span className="offer-pack__kicker">Les 4 formations</span>
-                  <span className="offer-pack__title">{offer.title}</span>
-                  <span className="offer-pack__price">{offer.priceLabel}</span>
-                </span>
-                <Ico name="i-arrow" className="offer-pack__go" />
-              </Link>
-            </div>
+            <PackOffers />
+            <YearEndNote />
           </div>
         </section>
 
-        <BlackFridayBanner />
         <section className="hero" aria-labelledby="hero-title">
           <figure className="hero-photo">
             <picture>

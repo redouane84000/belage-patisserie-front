@@ -14,6 +14,10 @@ import { COURSE_ASSETS } from '../../content/courseAssets'
 import { BEL_AGE_SOCIAL } from '../../data/resources'
 import ProductPreview from './ProductPreview'
 import CreationsGallery from './CreationsGallery'
+import GoogleReviewsBanner from '../../components/GoogleReviewsBanner/GoogleReviewsBanner'
+import FlowerPackUpsell from '../../components/FlowerPackUpsell/FlowerPackUpsell'
+import FlowerFold from '../../components/FlowerFold/FlowerFold'
+import FlowerCreationsReel from '../../components/FlowerCreationsReel/FlowerCreationsReel'
 import './product-landing.css'
 import './DuoPicker.css'
 
@@ -57,6 +61,55 @@ function TrioPick({ courses, selected, onToggle, ready, checkout, priceLabel }) 
           Passer à la commande
         </button>
       </div>
+    </div>
+  )
+}
+
+function CourseProgram({ modules, open, setOpen }) {
+  return (
+    <div className="lp-program">
+      {modules.map((module, index) => {
+        const expanded = open === index
+        return (
+          <article key={module.title} className={expanded ? 'is-open' : undefined}>
+            <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? -1 : index)}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{module.title}</strong>
+              {module.duration && <small>{module.duration}</small>}
+              <Ico name="i-down" />
+            </button>
+            {expanded && (
+              <div className="lp-module">
+                <p>{module.description}</p>
+                {module.ingredients?.length > 0 && (
+                  <>
+                    <h3>Ingrédients</h3>
+                    <ul>{module.ingredients.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </>
+                )}
+                {module.materials?.length > 0 && (
+                  <>
+                    <h3>Matériel</h3>
+                    <ul>{module.materials.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </>
+                )}
+                {module.tips?.length > 0 && (
+                  <>
+                    <h3>Conseils</h3>
+                    <ul>{module.tips.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </>
+                )}
+                {module.commonMistakes?.length > 0 && (
+                  <>
+                    <h3>À éviter</h3>
+                    <ul>{module.commonMistakes.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </>
+                )}
+              </div>
+            )}
+          </article>
+        )
+      })}
     </div>
   )
 }
@@ -114,6 +167,7 @@ export default function TrainingProduct() {
 
   if (!page) return <Navigate to="/packs" replace />
 
+  const flowerMobile = page.id === 'flower-cupcake'
   const upcoming = page.kind === 'upcoming'
   const clips = page.kind === 'course' ? promoVideos(page.slug) : null
   const taughtShots = page.kind === 'course' && page.gallery?.length
@@ -129,9 +183,10 @@ export default function TrainingProduct() {
   }
 
   return (
-    <div className={`bl lp${upcoming ? '' : ' lp--buy'}`}>
+    <div className={`bl lp${upcoming ? '' : ' lp--buy'}${flowerMobile ? ' lp--flower' : ''}`}>
       <IconSprite />
       <SiteHeader variant="bar" />
+      {flowerMobile && <GoogleReviewsBanner />}
 
       <main>
         <section className={`lp-hero${clips ? ' lp-hero--phones' : ''}`} aria-labelledby="lp-title">
@@ -248,8 +303,30 @@ export default function TrainingProduct() {
           </section>
         )}
 
+        {flowerMobile && (page.outcomes?.length > 0 || (page.kind === 'course' && page.modules?.length > 0)) && (
+          <div className="lp-folds only-m">
+            {page.outcomes?.length > 0 && (
+              <FlowerFold title="Ce que vous allez travailler">
+                <div className="lp-outcomes">
+                  {page.outcomes.map((item) => (
+                    <article key={item}>
+                      <Ico name="i-check" />
+                      <p>{item}</p>
+                    </article>
+                  ))}
+                </div>
+              </FlowerFold>
+            )}
+            {page.kind === 'course' && page.modules?.length > 0 && (
+              <FlowerFold title={`Programme · ${page.chapterCount} ${page.chapterUnit}`}>
+                <CourseProgram modules={page.modules} open={open} setOpen={setOpen} />
+              </FlowerFold>
+            )}
+          </div>
+        )}
+
         {page.outcomes?.length > 0 && (
-          <section className="lp-sec" aria-labelledby="lp-learn">
+          <section className={`lp-sec${flowerMobile ? ' only-d' : ''}`} aria-labelledby="lp-learn">
             <div className="lp-wrap">
               <p className="kicker">La formation</p>
               <h2 className="h2" id="lp-learn">Ce que vous allez travailler</h2>
@@ -266,54 +343,11 @@ export default function TrainingProduct() {
         )}
 
         {page.kind === 'course' && page.modules?.length > 0 && (
-          <section className="lp-sec lp-sec--ivory" aria-labelledby="lp-program">
+          <section className={`lp-sec lp-sec--ivory${flowerMobile ? ' only-d' : ''}`} aria-labelledby="lp-program">
             <div className="lp-wrap">
               <p className="kicker">Programme</p>
               <h2 className="h2" id="lp-program">{page.chapterCount} {page.chapterUnit}</h2>
-              <div className="lp-program">
-                {page.modules.map((module, index) => {
-                  const expanded = open === index
-                  return (
-                    <article key={module.title} className={expanded ? 'is-open' : undefined}>
-                      <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded ? -1 : index)}>
-                        <span>{String(index + 1).padStart(2, '0')}</span>
-                        <strong>{module.title}</strong>
-                        {module.duration && <small>{module.duration}</small>}
-                        <Ico name="i-down" />
-                      </button>
-                      {expanded && (
-                        <div className="lp-module">
-                          <p>{module.description}</p>
-                          {module.ingredients?.length > 0 && (
-                            <>
-                              <h3>Ingrédients</h3>
-                              <ul>{module.ingredients.map((item) => <li key={item}>{item}</li>)}</ul>
-                            </>
-                          )}
-                          {module.materials?.length > 0 && (
-                            <>
-                              <h3>Matériel</h3>
-                              <ul>{module.materials.map((item) => <li key={item}>{item}</li>)}</ul>
-                            </>
-                          )}
-                          {module.tips?.length > 0 && (
-                            <>
-                              <h3>Conseils</h3>
-                              <ul>{module.tips.map((item) => <li key={item}>{item}</li>)}</ul>
-                            </>
-                          )}
-                          {module.commonMistakes?.length > 0 && (
-                            <>
-                              <h3>À éviter</h3>
-                              <ul>{module.commonMistakes.map((item) => <li key={item}>{item}</li>)}</ul>
-                            </>
-                          )}
-                        </div>
-                      )}
-                    </article>
-                  )
-                })}
-              </div>
+              <CourseProgram modules={page.modules} open={open} setOpen={setOpen} />
             </div>
           </section>
         )}
@@ -343,7 +377,7 @@ export default function TrainingProduct() {
         )}
 
         {taughtShots?.length > 0 && (
-          <section className="lp-sec" aria-labelledby="lp-gallery">
+          <section className={`lp-sec${flowerMobile ? ' only-d' : ''}`} aria-labelledby="lp-gallery">
             <div className="lp-wrap">
               <p className="kicker">Réalisations</p>
               <h2 className="h2" id="lp-gallery">
@@ -371,10 +405,16 @@ export default function TrainingProduct() {
           </section>
         )}
 
-        {page.creations && <CreationsGallery key={slug} {...page.creations} />}
+        {page.creations && !flowerMobile && <CreationsGallery key={slug} {...page.creations} />}
+        {page.creations && flowerMobile && (
+          <div className="only-d">
+            <CreationsGallery key={slug} {...page.creations} />
+          </div>
+        )}
+        {flowerMobile && <FlowerCreationsReel />}
 
         {page.why?.length > 0 && (
-          <section className="lp-sec lp-sec--ivory" aria-labelledby="lp-why">
+          <section className={`lp-sec lp-sec--ivory${flowerMobile ? ' only-d' : ''}`} aria-labelledby="lp-why">
             <div className="lp-wrap">
               <p className="kicker">Pourquoi cette formation</p>
               <h2 className="h2" id="lp-why">Ce que le programme permet</h2>
@@ -390,9 +430,22 @@ export default function TrainingProduct() {
             </div>
           </section>
         )}
+        {flowerMobile && page.why?.length > 0 && (
+          <FlowerFold className="only-m lp-fold--solo" title="Ce que le programme permet">
+            <div className="lp-why">
+              {page.why.map((item) => (
+                <article key={item.title}>
+                  <Ico name={item.icon} />
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </FlowerFold>
+        )}
 
         <section className="lp-offer" aria-labelledby="lp-offer">
-          <figure className="ph">
+          <figure className={`ph${flowerMobile ? ' only-d' : ''}`}>
             <img src={page.photo || page.gallery[0]?.src} alt="" loading="lazy" />
           </figure>
           <div>
@@ -433,6 +486,7 @@ export default function TrainingProduct() {
             </div>
           </div>
         </section>
+        {flowerMobile && <FlowerPackUpsell />}
       </main>
 
       {!upcoming && (

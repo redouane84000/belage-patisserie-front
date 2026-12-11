@@ -1,0 +1,89 @@
+.lp-upsell{padding:6px 16px 22px}
+.lp-upsell h2{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:28px;
+  line-height:1.12;
+  letter-spacing:-.02em;
+  color:#1A1012;
+}
+.lp-upsell__sub{margin-top:8px;font-size:14.5px;line-height:1.45;color:#5E4A4E}
+.lp-upsell__fit{margin-top:8px;font-size:13px;line-height:1.4;color:#7A1530}
+.lp-upsell__grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:16px;
+}
+.lp-upsell__card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  padding:12px 10px;
+  border-radius:16px;
+  background:#FFFCFA;
+  box-shadow:0 14px 30px -24px rgba(74,10,23,.45),inset 0 0 0 1px #EAD6CB;
+}
+.lp-upsell__shots{display:flex;gap:4px;margin:0 0 10px;padding:0;list-style:none}
+.lp-upsell__shots li{flex:1;min-width:0}
+.lp-upsell__shots img{
+  display:block;
+  width:100%;
+  height:58px;
+  object-fit:cover;
+  object-position:center 30%;
+  border-radius:8px;
+  background:#F7F1EC;
+}
+.lp-upsell__card h3{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:18px;
+  line-height:1.1;
+  color:#1A1012;
+}
+.lp-upsell__count{
+  margin-top:4px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#8A7468;
+}
+.lp-upsell__price{
+  margin-top:8px;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:22px;
+  line-height:1;
+  color:#3A0A12;
+}
+.lp-upsell__was{position:relative;margin-top:4px;font-size:11.5px;line-height:1.3;color:#A37A84}
+.lp-upsell__was s{text-decoration-thickness:1px}
+.lp-upsell__save{margin-top:4px;font-size:12px;line-height:1.35;color:#5E4A4E}
+.lp-upsell__btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:auto;
+  padding:9px 8px;
+  min-height:36px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.15;
+  text-align:center;
+  color:#3A0A12;
+  background:linear-gradient(180deg,#FDF0D9 0%,#F1D8B0 42%,#E2BF8A 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 0 #C4A574;
+}
+.lp-upsell__btn:focus-visible{outline:2px solid #7A1530;outline-offset:2px}
+.lp-upsell__sr{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
