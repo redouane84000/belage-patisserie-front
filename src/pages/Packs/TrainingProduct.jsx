@@ -78,7 +78,23 @@ function CourseProgram({ modules, open, setOpen }) {
               {module.duration && <small>{module.duration}</small>}
               <Ico name="i-down" />
             </button>
-            {expanded && (
+            {expanded && module.exclusive && (
+              <div className="lp-exclusive">
+                <p className="lp-exclusive__label">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="9" rx="1.6" />
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                  </svg>
+                  Recette exclusive — Réservée aux élèves
+                </p>
+                <div className="lp-exclusive__veil" aria-hidden="true">
+                  <p>Démonstration réservée à l’espace élève.</p>
+                  <p>Le geste complet se regarde dans la vidéo de la formation.</p>
+                  <p>Aucun dosage n’est indiqué sur cette page.</p>
+                </div>
+              </div>
+            )}
+            {expanded && !module.exclusive && (
               <div className="lp-module">
                 <p>{module.description}</p>
                 {module.ingredients?.length > 0 && (

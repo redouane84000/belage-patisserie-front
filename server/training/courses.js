@@ -1,5 +1,20 @@
 import { FLOWER_CUPCAKE_CHAPTERS } from '../../src/data/flowerCupcakeChapters.js'
+import { FLOWER_LESSON_04 } from './flowerLesson04.js'
 import { BAG_CAKE_CHAPTERS } from '../../src/data/bagCakeChapters.js'
+
+function flowerLesson(chapter) {
+  const source = chapter.number === '04' ? { ...chapter, ...FLOWER_LESSON_04 } : chapter
+  return {
+    id: `module-${chapter.id}`,
+    title: chapter.title,
+    duration: `${chapter.startTime} → ${chapter.endTime}`,
+    description: source.objective,
+    materials: source.materials || [],
+    ingredients: source.ingredients || [],
+    tips: source.tips || [],
+    commonMistakes: source.commonMistakes || [],
+  }
+}
 
 export const TRAINING_COURSES = [
   {
@@ -24,16 +39,7 @@ export const TRAINING_COURSES = [
     eyebrow: 'Le bouquet qui se vend',
     description: 'Pochage floral, harmonie des couleurs et composition d’un bouquet gourmand.',
     videoOrientation: 'landscape',
-    modules: [{ id: 'flower-cupcake-program', title: 'Bouquet floral', lessons: FLOWER_CUPCAKE_CHAPTERS.map((chapter) => ({
-      id: `module-${chapter.id}`,
-      title: chapter.title,
-      duration: `${chapter.startTime} → ${chapter.endTime}`,
-      description: chapter.objective,
-      materials: chapter.materials || [],
-      ingredients: chapter.ingredients || [],
-      tips: chapter.tips || [],
-      commonMistakes: chapter.commonMistakes || [],
-    })) }],
+    modules: [{ id: 'flower-cupcake-program', title: 'Bouquet floral', lessons: FLOWER_CUPCAKE_CHAPTERS.map(flowerLesson) }],
   },
   {
     id: 'wedding-cake',
